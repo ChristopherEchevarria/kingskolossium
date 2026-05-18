@@ -5,8 +5,10 @@
 //   Covers create, list (mine), fetch by id, update, and delete.
 
 import client from './client';
+import type { PrimaryStatId } from '../features/build/primaryStats';
 
 export type Visibility = 'private' | 'shareable';
+export type PrimaryPoints = Record<PrimaryStatId, number>;
 
 export interface SlotEntry {
   item_id: number;
@@ -43,6 +45,8 @@ export interface Build {
   level:      number;
   visibility: Visibility;
   slots:      BuildSlots;
+  base_points:   PrimaryPoints;
+  scroll_points: PrimaryPoints;
   created_at: string;
   updated_at: string;
 }
@@ -54,6 +58,9 @@ export interface BuildCreateBody {
   level?:     number;
   visibility: Visibility;
   slots:      BuildSlots;
+  base_points?:  PrimaryPoints;
+  scroll_points?: PrimaryPoints;
+
 }
 
 export interface BuildUpdateBody {
@@ -63,6 +70,8 @@ export interface BuildUpdateBody {
   level?:      number;
   visibility?: Visibility;
   slots?:      BuildSlots;
+  base_points?:   PrimaryPoints;
+  scroll_points?: PrimaryPoints;
 }
 
 export async function createBuild(body: BuildCreateBody): Promise<Build> {

@@ -160,6 +160,7 @@ function BreedCell() {
 export function EquipmentActiveSlots() {
   const {
     resetBuild, equipped, breedId,
+    basePoints, scrollPoints,
     currentBuildId, currentBuildName, currentBuildComment, currentBuildVisibility,
     setCurrentBuildId, setCurrentBuildName, setCurrentBuildComment, setCurrentBuildVis,
     upsertSavedBuild,
@@ -194,6 +195,8 @@ export function EquipmentActiveSlots() {
           breed_id:   breedId,
           visibility: currentBuildVisibility,
           slots,
+          base_points:   basePoints,
+          scroll_points: scrollPoints,
         });
         setCurrentBuildId(created.build_id);
         upsertSavedBuild(created);
@@ -206,6 +209,8 @@ export function EquipmentActiveSlots() {
           breed_id:   breedId,
           visibility: currentBuildVisibility,
           slots,
+          base_points:   basePoints,
+          scroll_points: scrollPoints,
         });
         upsertSavedBuild(updated);
         showToast('Build updated!');

@@ -327,6 +327,8 @@ export const useBuildStore = create<BuildState>((set, get) => ({
       currentBuildName:       build.name,
       currentBuildComment:    build.comment ?? '',
       currentBuildVisibility: build.visibility,
+      basePoints:   { ...EMPTY_PRIMARY, ...(build.base_points   ?? {}) },
+      scrollPoints: { ...EMPTY_PRIMARY, ...(build.scroll_points ?? {}) },
     });
   },
 }));
