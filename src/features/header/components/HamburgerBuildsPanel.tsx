@@ -111,7 +111,7 @@ export function HamburgerBuildsPanel({ badgeStatus, onClose }: HamburgerBuildsPa
   // ── Build list ────────────────────────────────────────────────────────────
   return (
     <div className="flex flex-col gap-2">
-      <span className="font-mono text-[9px] text-white/25 uppercase tracking-widest px-1">
+      <span className="font-mono text-[9px] text-white uppercase tracking-widest px-1">
         My Builds ({list.length})
       </span>
       {list.map(build => (

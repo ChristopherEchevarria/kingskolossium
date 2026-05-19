@@ -40,7 +40,7 @@ export function SiteHeader() {
         </div>
 
         {/* Right cluster */}
-        <div className="flex items-center justify-end gap-3
+        <div className="flex items-center justify-end gap-10
         ">
           <LoginButton  isLoggedIn={isLoggedIn} nickname={nickname} />
           <LanguageSelector />

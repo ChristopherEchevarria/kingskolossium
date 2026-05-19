@@ -21,6 +21,7 @@ import { EquipmentActiveSlots }      from './components/EquipmentActiveSlots';
 import { SLOT_ROWS }                 from './slots';
 import type { Build }                from '../../api/builds';
 import type { SlotId }               from './slots';
+import { useReferenceData } from '../hooks/useReferenceData'
 
 const ALL_SLOTS = SLOT_ROWS.flat() as SlotId[];
 

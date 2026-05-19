@@ -99,115 +99,109 @@ export function BuildCard({ build, onEditing, onDeleted }: BuildCardProps) {
       s.entry != null           // ← loose equality catches both null AND undefined
     )
 
-
-
-  const formattedDate = new Date(build.updated_at).toLocaleDateString(undefined, {
-    month: 'short', day: 'numeric', year: 'numeric',
-  });
-
+// AFTER — new layout
   return (
-    <div className="liquid-glass rounded-xl p-3 flex flex-col gap-2">
+    <div className="liquid-glass rounded-xl p-3 flex flex-col gap-3">
 
-      {/* Top row — name + level badge */}
-      <div className="flex items-start justify-between gap-2">
-        <span className="font-mono text-[12px] text-white/80 leading-tight truncate">
-          {build.name}
-        </span>
-        <span className="font-mono text-[9px] text-white/30 border border-white/10
-                         rounded px-1.5 py-0.5 shrink-0">
-          Lv {build.level}
-        </span>
+      {/* Header — breed image + name / badges / comment */}
+      <div className="flex gap-3 items-start">
+
+        {/* Breed head — prominent left column */}
+        <div className="shrink-0 w-14 h-14 rounded-lg overflow-hidden
+                        bg-white/5 border border-white/10 flex items-center justify-center">
+          {breedSrc
+            ? <img src={breedSrc} alt="breed" className="w-full h-full object-contain"
+                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
+            : <span className="font-mono text-[8px] text-white/20">?</span>
+          }
+        </div>
+
+        {/* Name + badges + comment */}
+        <div className="flex flex-col gap-1 min-w-0 flex-1">
+          <span className="font-mono text-[13px] font-semibold text-white leading-tight truncate">
+            {build.name}
+          </span>
+
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="font-mono text-[10px] text-white/70
+                             border border-white/25 rounded px-1.5 py-0.5 leading-none">
+              Lv {build.level}
+            </span>
+            <span className={`font-mono text-[10px] capitalize
+                              border rounded px-1.5 py-0.5 leading-none
+                              ${build.visibility === 'shareable'
+                                ? 'border-blue-400/50 text-blue-300/90'
+                                : 'border-white/20 text-white/60'
+                              }`}>
+              {build.visibility}
+            </span>
+          </div>
+
+          {build.comment && (
+            <p className="font-mono text-[10px] text-white/70 leading-snug"
+               style={{ display: '-webkit-box', WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+              {build.comment}
+            </p>
+          )}
+        </div>
       </div>
 
-      {/* Comment — 2-line clamp */}
-      {build.comment && (
-        <p className="font-mono text-[10px] text-white/40 leading-snug"
-           style={{ display: '-webkit-box', WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-          {build.comment}
-        </p>
-      )}
-
-      {/* Slot preview strip */}
-      {(breedSrc || previewSlots.length > 0) && (
-        <div className="flex gap-1 flex-wrap items-center">
-          {breedSrc && (
-            <img
-              src={breedSrc}
-              alt="breed"
-              className="w-6 h-6 object-contain opacity-70"
-              onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-            />
-          )}
+      {/* Item grid — all equipped items, 8 per row */}
+      {previewSlots.length > 0 && (
+        <div className="grid grid-cols-8 gap-1">
           {previewSlots.map(({ slotId, entry }) => (
             <img
               key={slotId}
               src={`${API_BASE_URL}/assets/items/${entry.icon_id}-128.png`}
               alt={slotId}
-              className="w-6 h-6 object-contain opacity-70"
+              className="w-full aspect-square object-contain rounded
+                         bg-white/5 border border-white/[0.07]"
               onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
             />
           ))}
         </div>
       )}
 
-      {/* Meta row — visibility chip + date */}
-      <div className="flex items-center gap-2">
-        <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded border capitalize
-          ${build.visibility === 'shareable'
-            ? 'border-blue-400/30 text-blue-300/60'
-            : 'border-white/10 text-white/25'
-          }`}>
-          {build.visibility}
-        </span>
-        <span className="font-mono text-[9px] text-white/20 ml-auto">
-          {formattedDate}
-        </span>
-      </div>
-
       {/* Action buttons */}
-      <div className="flex gap-1.5 pt-0.5 border-t border-white/[0.06]">
+      <div className="flex items-center gap-1.5 pt-2 border-t border-white/10">
 
-        {/* Edit */}
         <button
           onClick={handleEdit}
           disabled={hydrating}
-          className="font-mono text-[10px] px-2 py-0.5 rounded border border-white/10
-                     text-white/40 hover:text-white/70 hover:border-white/20
+          className="font-mono text-[11px] px-3 py-1 rounded border border-white/25
+                     text-white/80 hover:text-white hover:border-white/50
                      transition-colors disabled:opacity-40"
         >
           {hydrating ? '…' : 'Edit'}
         </button>
 
-        {/* Share — shareable builds only */}
         {build.visibility === 'shareable' && (
           <button
             onClick={handleShare}
-            className="font-mono text-[10px] px-2 py-0.5 rounded border border-blue-400/20
-                       text-blue-300/50 hover:text-blue-300/80 hover:border-blue-400/40
+            className="font-mono text-[11px] px-3 py-1 rounded border border-blue-400/40
+                       text-blue-300/90 hover:text-blue-200 hover:border-blue-400/70
                        transition-colors"
           >
             {copied ? 'Copied!' : 'Share'}
           </button>
         )}
 
-        {/* Delete */}
-        <div className="ml-auto flex gap-1">
+        <div className="ml-auto flex gap-1.5">
           {confirmDel ? (
             <>
               <button
                 onClick={handleDelete}
                 disabled={deleting}
-                className="font-mono text-[10px] px-2 py-0.5 rounded border border-red-400/30
-                           text-red-400/70 hover:text-red-400 transition-colors
-                           disabled:opacity-40"
+                className="font-mono text-[11px] px-2 py-1 rounded border border-red-400/60
+                           text-red-400 hover:bg-red-400/10 transition-colors disabled:opacity-40"
               >
                 {deleting ? '…' : 'Confirm'}
               </button>
               <button
                 onClick={() => setConfirmDel(false)}
-                className="font-mono text-[10px] px-2 py-0.5 rounded border border-white/10
-                           text-white/30 hover:text-white/50 transition-colors"
+                className="font-mono text-[11px] px-2 py-1 rounded border border-white/25
+                           text-white/70 hover:text-white transition-colors"
               >
                 Cancel
               </button>
@@ -215,8 +209,8 @@ export function BuildCard({ build, onEditing, onDeleted }: BuildCardProps) {
           ) : (
             <button
               onClick={() => setConfirmDel(true)}
-              className="font-mono text-[10px] px-2 py-0.5 rounded border border-white/10
-                         text-white/25 hover:text-red-400/60 hover:border-red-400/20
+              className="font-mono text-[11px] px-2 py-1 rounded border border-white/20
+                         text-white/60 hover:text-red-400 hover:border-red-400/50
                          transition-colors"
             >
               Delete

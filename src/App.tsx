@@ -15,10 +15,13 @@ import type { BadgeStatus }      from './features/auth/stores/authStore';
 import { fetchCurrentUser }      from './api/auth';
 import { PopupProvider }         from './features/common/popups';
 import { BuildSharePage }        from './features/build/BuildSharePage';
+import { useReferenceData }      from './features/build/hooks/useReferenceData';
+
 
 // ── RedirectHandler — inside BrowserRouter so useNavigate works ──────────────
 function RedirectHandler() {
   const navigate = useNavigate();   // ← CORRECT: called inside a component body
+  useReferenceData();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

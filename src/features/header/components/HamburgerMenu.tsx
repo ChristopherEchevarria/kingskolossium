@@ -51,7 +51,7 @@ export function HamburgerMenu({ isLoggedIn, onLogout }: HamburgerMenuProps) {
           )}
 
           {/* Slide-out panel */}
-          <div className={`fixed right-0 w-72 liquid-frosted-glass z-50
+          <div className={`fixed right-0 w-80 liquid-frosted-glass z-50
                  flex flex-col transform transition-transform duration-300
                  ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
                  style={{ top: '80px', height: 'calc(100vh - 80px)' }}>
