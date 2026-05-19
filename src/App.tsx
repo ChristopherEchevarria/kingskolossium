@@ -26,7 +26,7 @@ function RedirectHandler() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const redirect = params.get('redirect');
-    if (redirect) {
+    if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
       window.history.replaceState({}, '', redirect);
       navigate(redirect, { replace: true });
     }
