@@ -15,9 +15,9 @@ import { fetchEquipmentDetail }      from '../../api/equipment';
 import { useBuildStore }             from './stores/buildStore';
 import { useAuthStore }              from '../auth/stores/authStore';
 import { useArenaStore }             from '../arena/stores/arenaStore';
-import { TotalCharacteristics }      from './components/TotalCharacteristics';
-import { ActiveSetsPanel }           from './components/ActiveSetsPanel';
-import { EquipmentActiveSlots }      from './components/EquipmentActiveSlots';
+import { TotalCharacteristics }      from './components/share_page/TotalCharacteristics';
+import { ActiveSetsPanel }           from './components/share_page/ActiveSetsPanel';
+import { EquipmentActiveSlots }      from './components/share_page/EquipmentActiveSlots';
 import { SLOT_ROWS }                 from './slots';
 import type { Build }                from '../../api/builds';
 import type { SlotId }               from './slots';
@@ -79,12 +79,14 @@ export function BuildSharePage() {
       loadBuild(build);
 
       const entries = ALL_SLOTS
-        .map(slotId => ({ slotId, itemId: build.slots[slotId] }))
-        .filter((e): e is { slotId: SlotId; itemId: number } => e.itemId !== null);
+        .map(slotId => ({ slotId, entry: build.slots[slotId] }))
+        .filter((e): e is { slotId: SlotId; entry: { item_id: number; icon_id: number } } =>
+          e.entry != null
+        );
 
       await Promise.all(
-        entries.map(async ({ slotId, itemId }) => {
-          const item = await fetchEquipmentDetail(itemId);
+        entries.map(async ({ slotId, entry }) => {
+          const item = await fetchEquipmentDetail(entry.item_id);
           equipToSlot(item, slotId);
         })
       );
@@ -150,9 +152,7 @@ export function BuildSharePage() {
       </div>
 
       {/* Read-only slot grid */}
-      <div className="pointer-events-none opacity-90">
-        <EquipmentActiveSlots />
-      </div>
+      <EquipmentActiveSlots />
 
       {/* Stats + Sets */}
       <TotalCharacteristics />
