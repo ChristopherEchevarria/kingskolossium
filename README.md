@@ -12,7 +12,7 @@ Kings Kolossium is a web-based companion tool for Dofus 3.0 Unity players. It ha
 
 **Combat Mode** — Visualize Dofus combat maps with a custom isometric SVG grid engine, simulate line-of-sight via dual-ray marching, and plan spawn and positioning strategy before or during battle.
 
-**Build Mode** — Browse and equip any item in the game, allocate character stat points, track active set bonuses, and calculate total stat totals across equipment and base stats — all live, without saving to a server.
+**Build Mode** — Browse and equip any item in the game, allocate character stat points, track active set bonuses, and calculate total stat totals across equipment and base stats. Loyal+ users can save named builds server-side, generate shareable links, and fork builds shared by other players.
 
 This is the **public-facing frontend**. It is paired with a private admin backend called *The 13th Control Center* which handles map calibration, data management, and deployment workflows.
 
@@ -71,6 +71,9 @@ Private Server  →  PostgreSQL 17 Publisher  →  13th Control Center
 - **Total Characteristics** — live aggregation of all equipped item effects broken into Primary, Elemental, Combat, and Secondary stat groups
 - **Primary Stat Allocator** — 995-point base pool + scroll bonus (up to +100 per stat) with marginal cost scaling per Dofus rules
 - **Breed Selector** — choose character class and gender (currently cosmetic, wired for future stat modifiers)
+- **Save Builds** — Loyal+ users can save named builds server-side with visibility set to `private` or `shareable`; builds are managed from the hamburger menu with edit, share, and delete actions
+- **Shareable Build Links** — `shareable` builds generate a public URL (`/build/:build_id`) that renders a read-only snapshot of the full equipment loadout, stat totals, and active set bonuses
+- **Build Fork** — any Loyal+ user viewing a shared build can fork it into their own Build page with a `_{nickname}` name suffix
 
 ### Site-Wide
 - **Authentication** — JWT-based user accounts with register/login flow; token persisted in `localStorage` and rehydrated on load
@@ -87,6 +90,7 @@ Private Server  →  PostgreSQL 17 Publisher  →  13th Control Center
 | `/` | `ArenaPage` | Main app — Combat or Build mode via toggle |
 | `/login` | `LoginPage` | Email + password login |
 | `/signup` | `SignupPage` | New user registration |
+| `/build/:build_id` | `BuildSharePage` | Read-only public view of a shareable build; Loyal+ users can fork |
 
 ---
 
@@ -97,7 +101,7 @@ src/
 ├── api/
 │   ├── auth.ts              # register, login, fetchCurrentUser
 │   ├── breeds.ts            # fetchBreeds()
-│   ├── builds.ts            # save/load build endpoints (in progress)
+│   ├── builds.ts            # createBuild, updateBuild, deleteBuild, fetchBuild, fetchMyBuilds
 │   ├── characteristics.ts   # fetchCharacteristics()
 │   ├── client.ts            # Axios instance + VITE_API_URL config
 │   ├── combatMaps.ts        # fetchCombatMaps() — status=deployed filter
@@ -132,19 +136,22 @@ src/
     │       └── authStore.ts           # Zustand — user, token, isAuthenticated
     ├── build/
     │   ├── BuildPage.tsx              # Build mode root layout
+    │   ├── BuildSharePage.tsx         # Read-only public build view at /build/:build_id
     │   ├── characteristicGroups.ts    # Stat grouping config (primary/elemental/combat/secondary)
     │   ├── primaryStats.ts            # Point pool math, scroll cap, PrimaryStatId types
     │   ├── slots.ts                   # SlotId definitions, SLOT_ACCEPTS, SINGLE_SLOT_TYPE
     │   ├── components/
     │   │   ├── ActiveSetsPanel.tsx
     │   │   ├── BuildActions.tsx
+    │   │   ├── BuildCard.tsx          # Saved build card — edit, share, delete actions
     │   │   ├── EquipmentActiveSlots.tsx
     │   │   ├── EquipmentCard.tsx
     │   │   ├── EquipmentFilter.tsx
     │   │   ├── EquipmentGrid.tsx
     │   │   ├── EquipmentSearchBar.tsx
     │   │   ├── TotalCharacteristics.tsx
-    │   │   └── card/                  # CardHeader, CharacteristicEffects, WeaponEffects, etc.
+    │   │   ├── card/                  # CardHeader, CharacteristicEffects, WeaponEffects, etc.
+    │   │   ├── share_page/            # Read-only variants: EquipmentActiveSlots, ElementalStats, etc.
     │   │   └── totals/                # PrimaryStats, ElementalStats, CombatStats, SecondaryStats
     │   ├── hooks/
     │   │   ├── useEquipmentTotals.ts  # Aggregates effects across all equipped slots
@@ -162,6 +169,7 @@ src/
     │       ├── SwapPopup.tsx           # Slot conflict resolution
     │       ├── BreedSelectorPopup.tsx  # Class + gender picker
     │       ├── SetInfoPopup.tsx        # Set bonus detail view
+    │       ├── breedUtils.ts           # parseLookId(), headFilename() — shared breed helpers
     │       ├── popupStore.ts           # Zustand — popup stack
     │       └── types.ts               # PopupId, PopupConfig, per-popup payload types
     └── header/
@@ -169,6 +177,7 @@ src/
         ├── components/
         │   ├── BadgeStrip.tsx          # User badge (visitor / loyal / king)
         │   ├── HamburgerMenu.tsx
+        │   ├── HamburgerBuildsPanel.tsx # Saved builds list — loads, lists, and manages BuildCards
         │   ├── LanguageSelector.tsx    # EN / FR / ES picker
         │   └── LoginButton.tsx
         └── stores/
@@ -237,8 +246,6 @@ Both frontends share one FastAPI backend. The API layer enforces access control 
 
 ## Future Implementations
 
-- **Save/Load Builds** — persist named builds server-side via the `/builds` API (endpoint scaffolded, frontend wiring in progress)
-- **Share Build Link** — generate a shareable URL or QR code for a given build configuration
 - **Chafer Placement** — left-click on the isometric grid to place a temporary obstacle for LOS simulation
 - **Entity Drag & Drop** — place monsters or ally units onto grid cells; LOS and spawn overlays update in real time
 - **Breed Stat Modifiers** — wire selected breed/gender into the characteristics total calculation
