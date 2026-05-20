@@ -11,7 +11,6 @@ import { listMyBuilds }         from '../../../api/builds';
 import { BuildCard }            from '../../build/components/BuildCard';
 import { useArenaStore }        from '../../arena/stores/arenaStore';
 import { useBuildStore }        from '../../build/stores/buildStore';
-import type { Build }           from '../../../api/builds';
 
 interface HamburgerBuildsPanelProps {
   badgeStatus: 'visitor' | 'loyal' | 'king';
@@ -42,6 +41,7 @@ export function HamburgerBuildsPanel({ badgeStatus, onClose }: HamburgerBuildsPa
 
   useEffect(() => {
     if (savedBuilds === null) load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [savedBuilds]);
 
   const handleEditing = () => {

@@ -9,11 +9,10 @@
 
 import { useBuildStore }      from '../../stores/buildStore';
 import { useHeaderStore }     from '../../../header/stores/headerStore';
-import { EQUIP_ROW, DOFUS_ROW, SLOT_LABEL, SLOT_ACCEPTS, SLOT_SUPER_TYPE, type SlotId } from '../../slots';
+import { EQUIP_ROW, DOFUS_ROW, SLOT_LABEL, SLOT_ACCEPTS, type SlotId } from '../../slots';
 import { SUPER_TYPE_CARD_COLORS, DEFAULT_CARD_COLOR } from '../card/cardColors';
 import { API_BASE_URL }       from '../../../../api/client';
-import { parseLookId }        from '../../../common/popups/BreedSelectorPopup';
-
+import { parseLookId } from '../../../common/popups/breedUtils';
 // ── SlotCell ──────────────────────────────────────────────────────────────────
 
 function SlotCell({ slotId }: { slotId: SlotId }) {

@@ -2,9 +2,6 @@ import type { MappedEffect } from '../../../../api/equipment';
 import type { CardColors, CardMode } from './cardColors';
 import { iconUrlFromTypeEn, CHARACTERISTIC_ICON_FALLBACK } from '../../utils/effectUtils';
 
-import { API_BASE_URL } from '../../../../api/client';
-
-
 interface EffectRowProps {
   eff:    MappedEffect;
   index:  number;

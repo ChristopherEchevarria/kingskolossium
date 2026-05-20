@@ -37,9 +37,6 @@ function buildElementRows(): ElementRow[] {
 
 const ELEMENT_ROWS = buildElementRows();
 
-// Shared grid template — label col is 2x width of each value col
-const ROW_GRID = 'grid-template-columns: 2fr 1fr 1fr 1fr';
-
 function ValueCell({ equipDelta }: { equipDelta: number }) {
   return (
     <span

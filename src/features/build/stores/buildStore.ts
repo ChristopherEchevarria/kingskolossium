@@ -313,7 +313,6 @@ export const useBuildStore = create<BuildState>((set, get) => ({
 
   loadBuild: (build) => {
     const { setsIndex } = get();
-    const slots = build.slots;
 
     const nextEquipped = Object.fromEntries(
       (Object.keys(EMPTY_EQUIPPED) as SlotId[]).map(slotId => [slotId, null])

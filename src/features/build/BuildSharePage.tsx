@@ -21,7 +21,6 @@ import { EquipmentActiveSlots }      from './components/share_page/EquipmentActi
 import { SLOT_ROWS }                 from './slots';
 import type { Build }                from '../../api/builds';
 import type { SlotId }               from './slots';
-import { useReferenceData } from '../hooks/useReferenceData'
 
 const ALL_SLOTS = SLOT_ROWS.flat() as SlotId[];
 
@@ -69,7 +68,7 @@ export function BuildSharePage() {
     };
 
     load();
-  }, [build_id]);
+  }, [build_id, equipToSlot, loadBuild]);
 
   // ── Fork build — load into BuildPage with _{username} suffix ─────────────
   const handleFork = async () => {

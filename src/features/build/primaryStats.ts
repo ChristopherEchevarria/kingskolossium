@@ -5,8 +5,6 @@ Date of creation: 30Apr2026
 Purpose and Description:
 ***/
 
-import { STAT_GROUPS } from './characteristicGroups';
-
 // ── Types ─────────────────────────────────────────────────────────────────
 export type PrimaryStatId =
   | 'vitality' | 'strength' | 'intelligence'
@@ -20,7 +18,6 @@ export const PRIMARY_STAT_IDS: PrimaryStatId[] = [
 // ── characteristic_id bridge (joins player points → equipment aggregation) ─
 // Source of truth lives in characteristicGroups.ts — we derive from it here
 // so there is exactly one place to update when 3.7 renames IDs.
-const primaryGroupStats = STAT_GROUPS.primary.stats;
 
 export const PRIMARY_STAT_CHAR_ID: Record<PrimaryStatId, number> = {
   vitality:     11,

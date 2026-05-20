@@ -11,7 +11,7 @@ import type { EquipmentItem } from '../../../api/equipment';
 import { BorderBeam } from 'border-beam';
 import { usePopupStore }   from '../../common/popups/popupStore';
 import { useHeaderStore }   from '../../header/stores/headerStore';
-import { parseLookId } from '../../common/popups/BreedSelectorPopup';
+import { parseLookId } from '../../common/popups/breedUtils';
 
 
 // ── SlotCell ──────────────────────────────────────────────────────────────────
@@ -181,12 +181,12 @@ export function EquipmentActiveSlots() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      const slots = Object.fromEntries(
+        const slots = Object.fromEntries(
           Object.entries(equipped).map(([k, v]) => [
             k,
             v ? { item_id: v.item_id, icon_id: v.icon_id ?? 0 } : null,
           ])
-      ) as BuildSlots;
+        ) as unknown as BuildSlots;
 
       if (currentBuildId === null) {
         const created = await createBuild({

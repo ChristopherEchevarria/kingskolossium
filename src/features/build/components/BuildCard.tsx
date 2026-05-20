@@ -8,12 +8,11 @@
 
 import { useState }              from 'react';
 import { useBuildStore }         from '../stores/buildStore';
-import { useAuthStore }          from '../../auth/stores/authStore';
 import { deleteBuild }           from '../../../api/builds';
 import { fetchEquipmentDetail }  from '../../../api/equipment';
 import { API_BASE_URL }          from '../../../api/client';
 import type { Build, SlotEntry }            from '../../../api/builds';
-import { parseLookId }             from '../../common/popups/BreedSelectorPopup';
+import { parseLookId }             from '../../common/popups/breedUtils';
 import type { SlotId }           from '../slots';
 import { SLOT_ROWS }             from '../slots';
 
@@ -27,7 +26,6 @@ const ALL_SLOTS = SLOT_ROWS.flat() as SlotId[];
 
 export function BuildCard({ build, onEditing, onDeleted }: BuildCardProps) {
   const { loadBuild, equipToSlot, setCurrentBuildId, breeds } = useBuildStore();
-  const { user }                                       = useAuthStore();
 
   const [hydrating,  setHydrating]  = useState(false);
   const [deleting,   setDeleting]   = useState(false);

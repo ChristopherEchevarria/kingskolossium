@@ -6,13 +6,13 @@
  ***/
 
 import { apiClient } from './client';
-import type { EquipmentItem } from './equipment';
+import type { EquipmentItem, MappedEffectType } from './equipment';
 
 export interface SetEffect {
   min:                number;
   max:                number;
-  type:               SetLocalizedString;
-  templated:          SetLocalizedString;
+  type:               MappedEffectType;
+  templated:          MappedEffectType;
   element_id:         number;
   active:             boolean;
   is_meta:            boolean;

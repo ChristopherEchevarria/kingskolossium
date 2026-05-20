@@ -14,19 +14,9 @@ import type { BreedInfo }  from '../../../api/breeds';
 import { usePopupStore }   from './popupStore';
 import { API_BASE_URL }    from '../../../api/client';
 import type { BreedSelectorPayload } from './types';
+import { parseLookId } from './breedUtils';
 
-// Extract the look ID from a Dofus look string: "{1|10||53}" → "10"
-export function parseLookId(look: string | null | undefined): string | null {
-  if (!look) return null;
-  const match = look.match(/\|(\d+)\|/);
-  return match ? match[1] : null;
-}
 
-// Build the head image filename from a look string
-export function headFilename(look: string | null | undefined): string | null {
-  const id = parseLookId(look);
-  return id ? `Head_${id}-64.png` : null;
-}
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -140,7 +130,7 @@ function ClassGrid({ breeds, gender, selectedId, onSelect }: ClassGridProps) {
 interface BreedSelectorPopupProps {
   payload: BreedSelectorPayload;
 }
-
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function BreedSelectorPopup({ payload: _payload }: BreedSelectorPopupProps) {
   const { breedId: storedBreedId, gender: storedGender, setBreed, breeds } = useBuildStore();
   const { closePopup } = usePopupStore();

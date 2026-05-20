@@ -25,10 +25,7 @@ export interface SwapPayload {
   triggerRect:    { top: number; left: number; width: number; height: number } | null;
 }
 
-// No data needed — popup reads breed list from BREEDS config directly.
-export interface BreedSelectorPayload {
-  // intentionally empty
-}
+export type BreedSelectorPayload = Record<string,never>;
 
 export interface SetInfoPayload {
   setId: number;

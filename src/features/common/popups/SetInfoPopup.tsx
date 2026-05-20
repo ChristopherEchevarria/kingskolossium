@@ -134,7 +134,7 @@ export function SetInfoPopup({ payload }: { payload: SetInfoPayload }) {
     fetchSetItems(set.set_id, language)
       .then(setSetItems)
       .catch(err => console.error('[SetInfoPopup] fetchSetItems:', err));
-  }, [set?.set_id, language]);
+  }, [set, language]);
 
   // Tier state — start at current live tier, navigable
   const equippedIds = new Set<number>(

@@ -15,16 +15,11 @@ interface HamburgerMenuProps {
 }
 
 export function HamburgerMenu({ isLoggedIn, onLogout }: HamburgerMenuProps) {
-  const { menuOpen, toggleMenu, closeMenu, language } = useHeaderStore();
+  const { menuOpen, toggleMenu, closeMenu } = useHeaderStore();
   const { user } = useAuthStore();
 
   // When logged out, the button renders but the panel does nothing interactive
   const canOpen = isLoggedIn;
-  const COMING_SOON: Record<string, string> = {
-      en: 'Features coming soon…',
-      fr: 'Fonctionnalités bientôt disponibles…',
-      es: 'Funcionalidades próximamente…',
-  };
 
   return (
     <>
