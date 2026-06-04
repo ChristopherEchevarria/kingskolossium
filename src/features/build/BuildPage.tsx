@@ -11,10 +11,14 @@ import { useHeaderStore } from '../header/stores/headerStore';
 import { EquipmentSearchBar } from './components/EquipmentSearchBar';
 import { EquipmentFilter } from './components/EquipmentFilter';
 import { EquipmentGrid } from './components/EquipmentGrid';
+import { CrownPanel }           from './components/CrownPanel';          // ← ADD
+import { CrownToggleButton }    from './components/CrownToggleButton';   // ← ADD
 import { EquipmentActiveSlots }  from './components/EquipmentActiveSlots';
 import { TotalCharacteristics }    from './components/TotalCharacteristics';
 import { ActiveSetsPanel } from './components/ActiveSetsPanel';
 import { fetchEquipmentTypes } from '../../api/equipment';
+import { Group as PanelGroup, Panel, Separator as PanelResizeHandle } from 'react-resizable-panels';
+
 
 export function BuildPage() {
 
@@ -29,26 +33,41 @@ export function BuildPage() {
   }, [language, setEquipmentTypes]);
 
   return (
-      <>
-        <div className="grid grid-cols-12 gap-3 items-start">
+    <PanelGroup direction="horizontal" id="kk-build-layout">
 
-          {/* Left column — slots + (characteristics + actions later) */}
-          <section className="col-span-12 lg:col-span-4 flex flex-col gap-3">
-            <EquipmentActiveSlots />
-            <ActiveSetsPanel />
-            <TotalCharacteristics />
-            {/* BuildActions mounts here in a later step */}
-          </section>
+      {/* Left column — slots + characteristics, resizable */}
+    <Panel defaultSize={33} >
+      <div className="flex flex-col gap-3 pr-3">
+        <EquipmentActiveSlots />
+        <ActiveSetsPanel />
+        <TotalCharacteristics />
+        <CrownPanel />
+      </div>
+    </Panel>
 
-          {/* Right column — browser */}
-          <section className="col-span-12 lg:col-span-8 flex flex-col gap-3">
-            <EquipmentSearchBar />
-            <EquipmentFilter />
-            <EquipmentGrid />
-          </section>
 
+      {/* Vertical drag handle — grab and drag left/right */}
+      <PanelResizeHandle className="w-2 mx-0.5 rounded-full bg-white/5 hover:bg-[#C9A84C]/40 active:bg-[#C9A84C]/60 transition-colors duration-150 cursor-col-resize" />
+
+      {/* Right column — Crown + equipment browser */}
+      <Panel defaultSize={67}>
+        <div className="flex flex-col gap-3">
+
+          {/* Search row + Crown toggle */}
+          <div className="flex items-center gap-2">
+            <div className="flex-1"><EquipmentSearchBar /></div>
+            <CrownToggleButton />
+          </div>
+
+          {/* Crown AI panel — AnimatePresence handles open/close, not Panel */}
+
+
+          <EquipmentFilter />
+          <EquipmentGrid />
         </div>
-    </>
+      </Panel>
+
+    </PanelGroup>
   );
 }
 
