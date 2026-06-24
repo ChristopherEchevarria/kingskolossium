@@ -7,11 +7,12 @@ Purpose and Description: Pure helpers for stats that have a level-dependent or f
   to determine displayed totals and value color (grey = no equipment delta).
 
   Base values:
-    AP         — 6 at levels 1–99, 7 at levels 100+
-    MP         — always 3
-    Vitality   — 55 + (level - 1) * 5   (55 at lvl 1, 1050 at lvl 200)
+    AP          — 6 at levels 1–99, 7 at levels 100+
+    MP          — always 3
+    Summons     — always 1 (every character starts with 1 summon slot)
+    Vitality    — 55 + (level - 1) * 5   (55 at lvl 1, 1050 at lvl 200)
     Prospecting — always 100
-    Pods       — always 1000
+    Pods        — always 1000
 ***/
 
 // ── Base value helpers ────────────────────────────────────────────────────────
@@ -21,6 +22,10 @@ export function baseAP(level: number): number {
 
 export function baseMP(): number {
   return 3;
+}
+
+export function baseSummons(): number {
+  return 1;
 }
 
 export function baseVitality(level: number): number {
@@ -40,6 +45,7 @@ export function basePods(): number {
 // Must match characteristicGroups.ts entries.
 export const ELEMENT_ID_AP          = 12;
 export const ELEMENT_ID_MP          = 8;
+export const ELEMENT_ID_SUMMONS     = 28;
 export const ELEMENT_ID_VITALITY    = 9;
 export const ELEMENT_ID_PROSPECTING = 25;
 export const ELEMENT_ID_PODS        = 220;
@@ -68,8 +74,7 @@ export function statColor(equipmentDelta: number): string {
  * @param equipDelta      summed equipment contribution (from useEquipmentTotals)
  * @param level           current character level (from buildStore.characterLevel)
  */
-
- export function totalStatValue(
+export function totalStatValue(
   elementId: number,
   equipDelta: number,
   level: number
@@ -77,6 +82,7 @@ export function statColor(equipmentDelta: number): string {
   switch (elementId) {
     case ELEMENT_ID_AP:          return baseAP(level)          + equipDelta;
     case ELEMENT_ID_MP:          return baseMP()               + equipDelta;
+    case ELEMENT_ID_SUMMONS:     return baseSummons()          + equipDelta;
     case ELEMENT_ID_VITALITY:    return baseVitality(level)    + equipDelta;
     case ELEMENT_ID_PROSPECTING: return baseProspecting()      + equipDelta;
     case ELEMENT_ID_PODS:        return basePods()             + equipDelta;
