@@ -8,6 +8,7 @@ Purpose and Description: Pure function that sums equipment effects keyed by elem
 ***/
 
 import type { EquipmentItem } from '../../../api/equipment';
+import type { ActiveSet }     from '../../../api/sets';
 import type { SlotId }        from '../slots';
 
 /**
@@ -25,7 +26,8 @@ import type { SlotId }        from '../slots';
  */
 
  export function aggregateEffects(
-  equipped: Record<SlotId, EquipmentItem | null>
+  equipped: Record<SlotId, EquipmentItem | null>,
+  activeSets: ActiveSet[] = [],
 ): Record<number, number> {
   const characteristic_totals: Record<number, number> = {};
 
@@ -35,7 +37,23 @@ import type { SlotId }        from '../slots';
     (item.effects ?? []).forEach(eff => {
       if (eff.is_meta)     return;
       if (!eff.element_id) return;  // drops 0 and null/undefined
+      const value = eff.min_max_irrelevant === -1 ? eff.min : eff.max;
+      characteristic_totals[eff.element_id] = (characteristic_totals[eff.element_id] ?? 0) + value;
+    });
+  });
 
+  activeSets.forEach(({ set, tier }) => {
+    const highestActiveTier = Object.keys(set.effects)
+      .map(Number)
+      .filter(t => t <= tier)
+      .sort((a, b) => b - a)[0];   // descending → first = highest
+
+    if (highestActiveTier === undefined) return;
+    console.log({set,highestActiveTier});
+
+    (set.effects[String(highestActiveTier)] ?? []).forEach(eff => {
+      if (eff.is_meta)     return;
+      if (!eff.element_id) return;
       const value = eff.min_max_irrelevant === -1 ? eff.min : eff.max;
       characteristic_totals[eff.element_id] = (characteristic_totals[eff.element_id] ?? 0) + value;
     });

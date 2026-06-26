@@ -23,5 +23,6 @@ import { aggregateEffects }  from '../utils/aggregateEquipmentEffects';
 
  export function useEquipmentTotals(): Record<number, number> {
   const equipped = useBuildStore(s => s.equipped);
-  return useMemo(() => aggregateEffects(equipped), [equipped]);
+  const activeSets = useBuildStore(s => s.activeSets)
+  return useMemo(() => aggregateEffects(equipped, activeSets), [equipped, activeSets]);
 }
