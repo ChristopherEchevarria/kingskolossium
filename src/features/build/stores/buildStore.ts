@@ -27,6 +27,7 @@ interface BuildState {
   // ── Search & filter ──────────────────────────────────────────────────────
   searchQuery:       string;
   activeTypeFilters: Set<number>;   // multi-select type_ids, empty = "All"
+  activeCharacteristicFilters:  Set<number>;   // ← new: element_ids
   currentPage:       number;
   pageSize:          number;
 
@@ -59,6 +60,8 @@ interface BuildState {
   setCurrentPage:      (page: number) => void;
   resetTypeFilters:    () => void;   // resets pills only, NOT search bar
   setActiveTypeFilters: (superTypeIds: number[]) => void;
+  toggleCharacteristicFilter:   (elementId: number) => void;   // ← new
+  resetCharacteristicFilters:   () => void;                    // ← new
   // ── Actions — reference data ──────────────────────────────────────────────
   setCharacteristics:  (chars: Characteristic[]) => void;
   setBreeds:           (breeds: BreedInfo[]) => void;
@@ -128,6 +131,7 @@ export const useBuildStore = create<BuildState>((set, get) => ({
   isLoading:         false,
   searchQuery:       '',
   activeTypeFilters: new Set<number>(),
+  activeCharacteristicFilters: new Set<number>(),
   currentPage:       0,
   pageSize:          40,
 
@@ -182,7 +186,18 @@ export const useBuildStore = create<BuildState>((set, get) => ({
   setCurrentPage:    (currentPage) => set({ currentPage }),
   resetTypeFilters:  () => set({ activeTypeFilters: new Set<number>(), currentPage: 0 }),
 
-   equipItem: (item) => {
+  toggleCharacteristicFilter: (elementId) => set((state) => {
+      const next = new Set(state.activeCharacteristicFilters);
+      if (next.has(elementId)) next.delete(elementId);
+      else next.add(elementId);
+      return { activeCharacteristicFilters: next, currentPage: 0 };
+    }),
+
+  resetCharacteristicFilters: () => set({
+      activeCharacteristicFilters: new Set<number>(),
+      currentPage: 0,
+  }),
+  equipItem: (item) => {
        const superTypeId = item.super_type_id ?? 0;
        const { equipped, setsIndex } = get();
 

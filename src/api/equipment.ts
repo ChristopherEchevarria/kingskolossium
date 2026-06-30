@@ -75,6 +75,7 @@ export async function fetchEquipment(
   minLevel?: number,
   maxLevel?: number,
   lang = 'en',
+  elementIds?: number[],   // ← new: characteristic filter
 ): Promise<EquipmentListResponse> {
   const params = new URLSearchParams({
     skip: String(skip),
@@ -84,6 +85,8 @@ export async function fetchEquipment(
   if (typeIds && typeIds.length > 0) {
     params.set('type_ids', typeIds.join(','));
   }
+  if (elementIds && elementIds.length > 0) params.set('element_ids', elementIds.join(','));  // ← new
+
   if (minLevel !== undefined) params.set('min_level', String(minLevel));
   if (maxLevel !== undefined) params.set('max_level', String(maxLevel));
 
@@ -96,6 +99,7 @@ export async function searchEquipment(
   limit = 20,
   lang = 'en',
   typeIds?: number[],
+  elementIds?: number[],
 ): Promise<EquipmentItem[]> {
   const params = new URLSearchParams({
     q:     encodeURIComponent(query),
@@ -105,6 +109,8 @@ export async function searchEquipment(
   if (typeIds && typeIds.length > 0 ) {
     params.set('type_ids', typeIds.join(','));
   }
+  if (elementIds && elementIds.length > 0) params.set('element_ids', elementIds.join(','));  // ← new
+
   const response = await apiClient.get(`/api/equipment/search?${params}`);
   return response.data;
 }

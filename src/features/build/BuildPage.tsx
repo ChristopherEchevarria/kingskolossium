@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 import { useBuildStore } from './stores/buildStore';
 import { useHeaderStore } from '../header/stores/headerStore';
 import { EquipmentSearchBar } from './components/EquipmentSearchBar';
-import { TypeFilter } from './components/filters/TypeFilter';
+import { TypeFilter, CharacteristicFilter } from './components/filters';
 import { EquipmentGrid } from './components/EquipmentGrid';
 import { CrownPanel }           from './components/CrownPanel';          // ← ADD
 import { CrownToggleButton }    from './components/CrownToggleButton';   // ← ADD
@@ -63,6 +63,7 @@ export function BuildPage() {
 
 
           <TypeFilter />
+          <CharacteristicFilter />
           <EquipmentGrid />
         </div>
       </Panel>

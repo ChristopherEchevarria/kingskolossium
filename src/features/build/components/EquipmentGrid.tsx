@@ -14,7 +14,8 @@ import { fetchEquipment, searchEquipment } from '../../../api/equipment';
 export function EquipmentGrid() {
   const {
     equipmentItems,equipmentTypes, totalItems, isLoading,
-    searchQuery, activeTypeFilters, currentPage, pageSize,
+    searchQuery, activeTypeFilters,activeCharacteristicFilters,
+    currentPage, pageSize,
     setEquipmentItems, setLoading, setCurrentPage,
   } = useBuildStore();
 
@@ -37,8 +38,10 @@ export function EquipmentGrid() {
         ? Array.from(activeTypeFilters)
         : allEquipmentTypeIds;           // "All" = equipment only, never undefined
 
+      const elementIds = Array.from(activeCharacteristicFilters);  // ← hoisted above both branches
+
       if (searchQuery.trim()) {
-        const results = await searchEquipment(searchQuery, 40, language, typeIds);
+        const results = await searchEquipment(searchQuery, 40, language, typeIds,elementIds);
         setEquipmentItems(results, results.length);
       } else {
         const data = await fetchEquipment(
@@ -48,6 +51,7 @@ export function EquipmentGrid() {
           undefined,
           undefined,
           language,
+          elementIds,
         );
         setEquipmentItems(data.items, data.total);
       }
@@ -57,7 +61,7 @@ export function EquipmentGrid() {
     } finally {
       setLoading(false);
     }
-  }, [searchQuery, activeTypeFilters, allEquipmentTypeIds, currentPage, pageSize,
+  }, [searchQuery, activeTypeFilters, activeCharacteristicFilters, allEquipmentTypeIds,  currentPage, pageSize,
       language, setEquipmentItems, setLoading]);
   useEffect(() => {
     loadItems();
