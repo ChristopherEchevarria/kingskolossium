@@ -1,13 +1,12 @@
 /***
-Path:/kingskolossium/src/features/build/components/EquipmentFilter.tsx
+Path: kingskolossium/src/features/build/components/filters/TypeFilter.tsx
 Created by: Christopher Echevarria
-Date of creation: 09Apr2026
-Purpose and Description: Type filter pills colored by super_type_id. Multi-select toggle.
-                         "All" button active when no filters selected. Alphabetically sorted.
-                         Colors exclude blue shades (reserved for website brand).
+Date of creation: 29Jun2026
+Purpose and Description: Equipment type filter pills by super_type_id. Multi-select toggle.
+  Renamed from EquipmentFilter. Now lives under filters/ alongside CharacteristicFilter.
 ***/
 
-import { useBuildStore, EQUIPMENT_SUPER_TYPE_IDS } from '../stores/buildStore';
+import { useBuildStore, EQUIPMENT_SUPER_TYPE_IDS } from '../../stores/buildStore';
 
 // ─── Pill colors by super_type_id ────────────────────────────────────────────
 //  1  Amulet        → pink
@@ -52,7 +51,7 @@ const FALLBACK_PILL = {
   active: { bg: 'rgba(91,192,245,0.50)', border: '#5BC0F5',     text: '#fff' },
 };
 
-export function EquipmentFilter() {
+export function TypeFilter() {
   const { equipmentTypes, activeTypeFilters, toggleTypeFilter, resetTypeFilters } = useBuildStore();
 
   // Equipment-only types, sorted alphabetically
@@ -114,4 +113,4 @@ export function EquipmentFilter() {
   );
 }
 
-export default EquipmentFilter;
+export default TypeFilter;

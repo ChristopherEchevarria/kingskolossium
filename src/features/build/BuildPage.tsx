@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 import { useBuildStore } from './stores/buildStore';
 import { useHeaderStore } from '../header/stores/headerStore';
 import { EquipmentSearchBar } from './components/EquipmentSearchBar';
-import { EquipmentFilter } from './components/EquipmentFilter';
+import { TypeFilter } from './components/filters/TypeFilter';
 import { EquipmentGrid } from './components/EquipmentGrid';
 import { CrownPanel }           from './components/CrownPanel';          // ← ADD
 import { CrownToggleButton }    from './components/CrownToggleButton';   // ← ADD
@@ -62,7 +62,7 @@ export function BuildPage() {
           {/* Crown AI panel — AnimatePresence handles open/close, not Panel */}
 
 
-          <EquipmentFilter />
+          <TypeFilter />
           <EquipmentGrid />
         </div>
       </Panel>
