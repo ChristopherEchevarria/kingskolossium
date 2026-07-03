@@ -10,7 +10,9 @@ Purpose and Description: Crown AI panel container. Framer Motion animated slide-
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCrownStore } from '../stores/crownStore';
-import { CrownChat } from './CrownChat';
+import { CrownDevPreview } from './CrownDevPreview';
+import { CrownBuildGenerator } from './CrownBuildGenerator';
+
 
 export function CrownPanel() {
   const { isOpen } = useCrownStore();
@@ -27,12 +29,10 @@ export function CrownPanel() {
           className="overflow-hidden col-span-12"
         >
           <div className="liquid-glass rounded-xl border border-[#C9A84C]/15 mb-1">
-            <CrownChat />
+            <CrownBuildGenerator />
           </div>
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
-
-export default CrownPanel;
