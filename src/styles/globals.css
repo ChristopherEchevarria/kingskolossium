@@ -147,3 +147,18 @@ Date of creation: 08Mar2026
 .badge-img--inactive {
   @apply opacity-40 grayscale;
 }
+
+@layer components {
+  .chip-crown {
+    @apply font-mono text-[9px] px-2 py-0.5 rounded border;
+    background:   rgba(201, 168, 76, 0.10);
+    color:        #C9A84C;
+    border-color: rgba(201, 168, 76, 0.25);
+  }
+  .chip-lock {
+    @apply font-mono text-[9px] px-2 py-0.5 rounded border;
+    background:   rgba(255, 255, 255, 0.05);
+    color:        rgba(255, 255, 255, 0.40);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}

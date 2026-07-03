@@ -28,3 +28,76 @@ export async function requestCrownPrompt(
   });
   return res.data;
 }
+
+export interface LockedSlot {
+  slot_key: string;   // "Amulet" | "Ring1" | "Ring2" | "Helmet" | "Dofus1" etc.
+  item_id:  number;
+}
+
+/** Phase 2 only — observed stat from screenshot. Empty array in Phase 1. */
+export interface StatConstraint {
+  element_id:     number;
+  observed_value: number;
+}
+
+export interface SetBuilderRequest {
+  locked_slots:    LockedSlot[];
+  element_ids:     number[];
+  stat_constraints: StatConstraint[];   // [] in Phase 1, populated in Phase 2
+  optional_text:   string;
+  language:        'en' | 'fr' | 'es';
+  breed_id:        number;
+  character_level: number;
+}
+
+export interface SlotItem {
+  item_id: number;
+  icon_id: number | null;
+  name:    string;
+}
+
+export interface GeneratedSet {
+  rank:                number;
+  name:                string;
+  rationale:           string;
+  slots:               Record<string, SlotItem | null>;   // ← was Record<string, number | null>
+  constraint_item_ids: number[];
+  total_ap:            number;
+  total_mp:            number;
+  element_score:       number;
+}
+
+export interface AIResponse {
+  session_id:  string;
+  sets:        GeneratedSet[];
+  model:       string;
+  latency_ms:  number;
+}
+
+export interface RatingRequest {
+  session_id: string;
+  card_rank:  number;
+  rating:     number;
+  entity_ids: number[];
+}
+
+export interface RatingResponse {
+  success: boolean;
+  message: string;
+}
+
+export async function requestSetBuild(
+  payload: SetBuilderRequest
+): Promise<AIResponse> {
+  const res = await apiClient.post('/api/ai/set-builder', payload, {
+    timeout: 180000,   // RAG + Ollama 8B can take up to 45s
+  });
+  return res.data;
+}
+
+export async function submitRating(
+  payload: RatingRequest
+): Promise<RatingResponse> {
+  const res = await apiClient.post('/api/ai/rate', payload);
+  return res.data;
+}
