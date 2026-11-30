@@ -8,6 +8,8 @@ Purpose and Description: Frontend API module for Crown AI. Phase 0 — raw promp
 ***/
 
 import { apiClient } from './client';
+import type { MappedEffect } from './equipment';
+
 
 export interface CrownPromptRequest {
   prompt:   string;
@@ -32,6 +34,8 @@ export async function requestCrownPrompt(
 export interface LockedSlot {
   slot_key: string;   // "Amulet" | "Ring1" | "Ring2" | "Helmet" | "Dofus1" etc.
   item_id:  number;
+  icon_id:  number | null; // forwarded so router can build SlotItem without a DB lookup
+  name:     string;
 }
 
 /** Phase 2 only — observed stat from screenshot. Empty array in Phase 1. */
@@ -51,9 +55,17 @@ export interface SetBuilderRequest {
 }
 
 export interface SlotItem {
-  item_id: number;
-  icon_id: number | null;
-  name:    string;
+  item_id:          number;
+  icon_id:          number | null;
+  name:             string;
+  level:            number;
+  type_id:          number | null;
+  parent_set_id:    number | null;
+  parent_set_name:  string | null;
+  effects:          MappedEffect[];
+  ap_cost:          number;
+  crit_hit_prob:    number;
+  crit_hit_bonus:   number;
 }
 
 export interface GeneratedSet {

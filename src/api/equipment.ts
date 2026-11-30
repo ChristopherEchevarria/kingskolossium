@@ -10,11 +10,11 @@ import { apiClient } from './client';
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 export interface MappedEffectType {
-  en: string;
-  fr: string;
-  es: string;
-  de: string;
-  pt: string;
+  en?: string;
+  fr?: string;
+  es?: string;
+  de?: string;
+  pt?: string;
 }
 
 export interface MappedEffect {

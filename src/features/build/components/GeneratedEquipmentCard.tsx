@@ -132,6 +132,9 @@ export function GeneratedEquipmentCard({
   // ── Breed head image ────────────────────────────────────────────────────────
   const breedEntry = breeds.find(b => b.breed_id === breedId) ?? null;
   const look       = breedEntry?.male_look ?? null;
+  // TODO(10Oct2026, class heads): Head_<id>-64.png is named breed_id * 10 + (female ? 1 : 0), not the look's id
+  //   (parseLookId) - the two only match for breeds 1-12, so Roublard, Zobal, Steamer, Eliotrope, Huppermage,
+  //   Ouginak and Forgelance heads fail to load. Crown's fork has the fix: the_13th/crown/src/kk/.../breedUtils.ts headId().
   const lookId     = parseLookId(look);
   const breedSrc   = lookId
     ? `${API_BASE_URL}/api/assets/classes/Head_${lookId}-64.png?size=2x`
@@ -211,21 +214,31 @@ export function GeneratedEquipmentCard({
           <span className="font-mono text-sm font-bold text-white/90 truncate">
             {set.name}
           </span>
-          {characteristicLabels.length > 0 && (
+          {/* Characteristic labels + locked item names */}
+          {(characteristicLabels.length > 0 || set.constraint_item_ids.length > 0) && (
             <div className="flex flex-wrap gap-1">
-              {characteristicLabels.map((label) => (
+              {characteristicLabels.map(label => (
                 <span
                   key={label}
                   className="font-mono text-[9px] px-1.5 py-0.5 rounded"
-                  style={{
-                    background:  'rgba(201,168,76,0.10)',
-                    color:       '#C9A84C',
-                    border:      '1px solid rgba(201,168,76,0.22)',
-                  }}
+                  style={{ background: 'rgba(201,168,76,0.12)', color: '#C9A84C', border: '1px solid rgba(201,168,76,0.25)' }}
                 >
                   {label}
                 </span>
               ))}
+              {set.constraint_item_ids.map(iid => {
+                const name = Object.values(set.slots).find(s => s?.item_id === iid)?.name;
+                if (!name) return null;
+                return (
+                  <span
+                    key={iid}
+                    className="font-mono text-[9px] px-1.5 py-0.5 rounded"
+                    style={{ background: 'rgba(74,222,128,0.10)', color: 'rgba(74,222,128,0.85)', border: '1px solid rgba(74,222,128,0.25)' }}
+                  >
+                    🔒 {name}
+                  </span>
+                );
+              })}
             </div>
           )}
         </div>

@@ -38,7 +38,7 @@ export function CrownBuildGenerator() {
   const {
     breedId, breeds, characterLevel,
     activeCharacteristicFilters, characteristics,
-    equipped,
+    equipped, applyRecommendation,
   } = useBuildStore();
   const { language } = useHeaderStore();
   const lang = language as 'en' | 'fr' | 'es';
@@ -65,6 +65,8 @@ export function CrownBuildGenerator() {
     .map(([slotId, item]) => ({
       slot_key: SLOT_TO_API_KEY[slotId] ?? slotId,
       item_id:  item!.item_id,
+      icon_id:  item!.icon_id ?? null,
+      name:     item!.name,
     }));
 
   // ── Generate ──────────────────────────────────────────────────────────────
@@ -212,6 +214,8 @@ export function CrownBuildGenerator() {
               set={set}
               sessionId={crownSessionId}
               characteristicLabels={activeCharLabels.map(c => c.label)}
+              onEquip={() => applyRecommendation(set.slots)}
+
             />
           ))}
         </div>

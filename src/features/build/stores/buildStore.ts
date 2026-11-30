@@ -15,6 +15,8 @@ import type { SlotId } from '../slots';
 import { SLOT_ACCEPTS, SLOT_ROWS, SINGLE_SLOT_TYPE } from '../slots';
 import {type PrimaryStatId, PRIMARY_STAT_IDS, EMPTY_PRIMARY, totalPoolCost, TOTAL_STAT_POINTS } from '../primaryStats';
 import { usePopupStore } from '../../common/popups/popupStore';
+import type { SlotItem } from '../../../api/ai';
+
 
 
 interface BuildState {
@@ -103,7 +105,7 @@ interface BuildState {
   setScrollPoints:   (stat: PrimaryStatId, value: number) => void;
   resetPrimaryStats: () => void;   // resets base + scroll only, NOT equipment
   autoScrollAll:     () => void;   // sets all scroll stats to 100
-
+  applyRecommendation: (slots: Record<string, SlotItem | null>) => void;
 }
 
 // Equipment-only super_type_ids (excludes resources, consumables, quest items, etc.)
@@ -292,6 +294,59 @@ export const useBuildStore = create<BuildState>((set, get) => ({
   autoScrollAll: () => set({
     scrollPoints: { vitality: 100, strength: 100, intelligence: 100, chance: 100, agility: 100, wisdom: 100 },
     }),
+
+  applyRecommendation: (slots) => {
+    const { setsIndex } = get();
+
+    // API slot keys are capitalized ("Helmet") — map back to SlotId ("helmet")
+    const API_TO_SLOT: Record<string, SlotId> = {
+      Helmet: 'helmet', Cape: 'cape',   Amulet: 'amulet',
+      Ring1:  'ring1',  Ring2:  'ring2', Belt:   'belt',
+      Boots:  'boots',  Weapon: 'weapon', Shield: 'shield',
+      Mount:  'mount',  Dofus1: 'dofus1', Dofus2: 'dofus2',
+      Dofus3: 'dofus3', Dofus4: 'dofus4', Dofus5: 'dofus5', Dofus6: 'dofus6',
+    };
+
+    const nextEquipped = { ...get().equipped };
+
+    for (const [apiKey, slotItem] of Object.entries(slots)) {
+      const slotId = API_TO_SLOT[apiKey];
+      if (!slotId) continue;
+
+      if (slotItem === null) {
+        nextEquipped[slotId] = null;
+        continue;
+      }
+
+      // SlotItem now carries real effects/type_id/parent_set_id — equipped[]
+      // is the same state the stats panel (aggregateEffects) reads, so this
+      // used to silently zero out every Crown-equipped item's contribution.
+      // super_type_id/description/range/min_range/max_cast_per_turn still
+      // default — rag_pipeline.py's SQL never SELECTs those columns today.
+      nextEquipped[slotId] = {
+        item_id:           slotItem.item_id,
+        icon_id:           slotItem.icon_id,
+        name:              slotItem.name,
+        type_id:           slotItem.type_id,
+        super_type_id:     null,
+        level:             slotItem.level,
+        description:       '',
+        type_name:         '',
+        parent_set_id:     slotItem.parent_set_id,
+        parent_set_name:   slotItem.parent_set_name,
+        has_parent_set:    slotItem.parent_set_id !== null,
+        effects:           slotItem.effects,
+        ap_cost:           slotItem.ap_cost,
+        range:             0,
+        min_range:         0,
+        crit_hit_bonus:    slotItem.crit_hit_bonus,
+        crit_hit_prob:     slotItem.crit_hit_prob,
+        max_cast_per_turn: 0,
+      };
+    }
+
+    set({ equipped: nextEquipped, activeSets: recomputeActiveSets(setsIndex, nextEquipped) });
+  },
 
   resolveSwap: (slot: SlotId) => {
     const { equipped, setsIndex } = get();
