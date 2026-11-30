@@ -1,0 +1,59 @@
+{
+  "session_id": "32095651-0f89-4ca8-b11a-44069908f1cc",
+  "sets": [
+    {
+      "rank": 1,
+      "name": "Critical Flash",
+      "rationale": "Enhanced critical hits and Air damage with a focus on AP reduction.",
+      "slots": {
+        "Amulet": 22214, "Weapon": 8993, "Belt": 15434, "Boots": 19610,
+        "Shield": 32224, "Helmet": 19982, "Cape": 17584, "Mount": 33082,
+        "Ring1": 15698, "Ring2": 32222, "Dofus1": 16267, "Dofus2": 13786,
+        "Dofus3": 13785, "Dofus4": 16265, "Dofus5": 7043, "Dofus6": null
+      },
+      "constraint_item_ids": [],
+      "total_ap": 11, "total_mp": 7, "element_score": 2185.5
+    },
+    {
+      "rank": 2,
+      "name": "Air Mastery",
+      "rationale": "Max Air damage with critical hits and resistance.",
+      "slots": {
+        "Amulet": 22214, "Weapon": 33607, "Belt": 20925, "Boots": 19610,
+        "Shield": 30858, "Helmet": 30860, "Cape": 17577, "Mount": 33082,
+        "Ring1": 32234, "Ring2": 32439, "Dofus1": 16266, "Dofus2": 16267,
+        "Dofus3": 12688, "Dofus4": 16265, "Dofus5": 13785, "Dofus6": null
+      },
+      "constraint_item_ids": [],
+      "total_ap": 11, "total_mp": 7, "element_score": 2119.0
+    },
+    {
+      "rank": 3,
+      "name": "Critical Edge",
+      "rationale": "Maximized critical hits and Air damage with improved resistance.",
+      "slots": {
+        "Amulet": 22214, "Weapon": 18010, "Belt": 14130, "Boots": 17578,
+        "Shield": 18711, "Helmet": 30860, "Cape": 12117, "Mount": 33299,
+        "Ring1": 11737, "Ring2": 12969, "Dofus1": 16267, "Dofus2": 12688,
+        "Dofus3": 7043, "Dofus4": 16265, "Dofus5": null, "Dofus6": null
+      },
+      "constraint_item_ids": [],
+      "total_ap": 11, "total_mp": 7, "element_score": 1929.0
+    },
+    {
+      "rank": 4,
+      "name": "Elemental Fury",
+      "rationale": "Balanced elemental damage and resistance with a focus on Air.",
+      "slots": {
+        "Amulet": 22214, "Weapon": 11749, "Belt": 15434, "Boots": 19610,
+        "Shield": 30858, "Helmet": 30860, "Cape": 14168, "Mount": 33258,
+        "Ring1": 32439, "Ring2": 19597, "Dofus1": 13786, "Dofus2": 16266,
+        "Dofus3": 12688, "Dofus4": 7043, "Dofus5": 16265, "Dofus6": null
+      },
+      "constraint_item_ids": [22214, 19610],
+      "total_ap": 11, "total_mp": 8, "element_score": 1864.0
+    }
+  ],
+  "model": "qwen2.5:14b",
+  "latency_ms": 83357
+}
