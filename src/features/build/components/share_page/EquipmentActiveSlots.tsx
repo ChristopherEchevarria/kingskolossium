@@ -58,6 +58,9 @@ function BreedCell() {
 
   const entry   = breeds.find(b => b.breed_id === breedId) ?? null;
   const look    = entry ? (gender === 'male' ? entry.male_look : entry.female_look) : null;
+  // TODO(10Oct2026, class heads): Head_<id>-64.png is named breed_id * 10 + (female ? 1 : 0), not the look's id
+  //   (parseLookId) - the two only match for breeds 1-12, so Roublard, Zobal, Steamer, Eliotrope, Huppermage,
+  //   Ouginak and Forgelance heads fail to load. Crown's fork has the fix: the_13th/crown/src/kk/.../breedUtils.ts headId().
   const lookId  = parseLookId(look);
   const headSrc = lookId
     ? `${API_BASE_URL}/api/assets/classes/Head_${lookId}-64.png?size=2x`
