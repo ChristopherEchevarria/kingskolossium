@@ -44,17 +44,30 @@ export const useCrownStore = create<CrownState>((set) => ({
   clearResults: () => set({ aiResults: null, crownSessionId: null, error: null }),
 
   generateBuild: async (request) => {
+    console.log('[Crown] → sending request', request);
     set({ isLoading: true, error: null, aiResults: null, crownSessionId: null });
 
     try {
       const data = await requestSetBuild(request);
+
+      console.log('[Crown] ← full response:', data);
+      console.log(`[Crown] session_id: ${data.session_id}  |  sets: ${data.sets?.length}  |  latency: ${data.latency_ms}ms`);
+      data.sets?.forEach(s => {
+        console.log(`[Crown]   rank ${s.rank}: ${s.name}  AP=${s.total_ap}  constrained=${s.constraint_item_ids}`);
+        console.log(`[Crown]   slots:`, s.slots);
+      });
+
       set({
         aiResults:      data.sets,
         crownSessionId: data.session_id,
         isLoading:      false,
       });
+
+      console.log('[Crown] state updated — aiResults set, isLoading false');
     } catch (err: any) {
-      const detail = err?.response?.data?.detail ?? 'Crown is temporarily unavailable.';
+      console.error('[Crown] request failed:', err);
+      console.error('[Crown] response data:', (err as any)?.response?.data);
+      const detail = (err as any)?.response?.data?.detail ?? 'Crown is temporarily unavailable.';
       set({ isLoading: false, error: detail });
     }
   },
