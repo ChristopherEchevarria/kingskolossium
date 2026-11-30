@@ -15,8 +15,8 @@ import { PRIMARY_STAT_IDS,
          PRIMARY_STAT_CHAR_ID,
          totalPoolCost,
          maxAllocatable,
-         TOTAL_STAT_POINTS }         from '../../primaryStats';
-import type { PrimaryStatId }        from '../../primaryStats';
+         TOTAL_STAT_POINTS,
+         PrimaryStatId }         from '../../primaryStats';
 import { CHARACTERISTIC_ICON_BASE,
          CHARACTERISTIC_ICON_FALLBACK } from '../../utils/effectUtils';
 
