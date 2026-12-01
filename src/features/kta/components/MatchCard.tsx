@@ -4,8 +4,9 @@
  * Date of creation: 01Dec2026
  * Purpose and Description: One match laid out like a KTA match row: round box, team name, logo, score badge,
  *   VS, then the opponent. The scouted team is always on the left. Clicking opens the games: both comps in
- *   pick order inside the purple boxes, the map preview in the middle. A × marks a character that died only
- *   when KTA reported survival for that game; otherwise the losing comp is just greyed out, as on KTA.
+ *   pick order inside the purple boxes, the map preview in the middle. A × marks each character that died:
+ *   exactly when KTA reported survival for that game, otherwise all three on the losing side (a team only
+ *   loses a game once its whole team is dead).
  ***/
 
 import { useState } from 'react';
@@ -55,13 +56,12 @@ interface CompBoxProps {
 function CompBox({ picks, dead, lost }: CompBoxProps) {
   const t = useKtaT();
   if (picks.length === 0) return <div className="kta-compo"><span className="kta-compo__empty">{t('noDraft')}</span></div>;
+  // Survival reported -> KTA's per-character deaths. Not reported -> a lost game means all three died.
   const reported = dead.length === picks.length;
   return (
     <div className="kta-compo">
       {picks.map((breedId, i) => (
-        <span key={`${breedId}-${i}`} style={!reported && lost ? { filter: 'grayscale(1)', opacity: 0.7 } : undefined}>
-          <ClassIcon breedId={breedId} size={47} dead={reported && dead[i]} />
-        </span>
+        <ClassIcon key={`${breedId}-${i}`} breedId={breedId} size={47} dead={reported ? dead[i] : lost} />
       ))}
     </div>
   );
