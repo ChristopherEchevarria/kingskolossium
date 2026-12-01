@@ -5,7 +5,7 @@ Date of creation: 08Mar2026
 Purpose and Description: Zustand store (entities, maps, LOS state)
 ***/
 import { create } from 'zustand';
-
+import { persist } from 'zustand/middleware';
 // Types
 export type MapType = 'kolossium' | 'infinite dream' | 'dungeon';
 export type Team = 'ally' | 'enemy';
@@ -174,7 +174,9 @@ interface ArenaState {
 }
 
 
-export const useArenaStore = create<ArenaState>((set) => ({
+export const useArenaStore = create<ArenaState>()(
+  persist(
+    (set) => ({
 
   // ── Initial state ─────────────────────────────────────────────────────────
   mode:             'combat',
@@ -260,7 +262,14 @@ export const useArenaStore = create<ArenaState>((set) => ({
     visibleCells:     new Set(),
   }),
 
-}));
+    }),
+    {
+      name:       'kk_arena',
+      version:    1,
+      partialize: (s) => ({ mode: s.mode }),   // only the Combat/Build toggle
+    },
+  ),
+);
 
 
 export default useArenaStore;
