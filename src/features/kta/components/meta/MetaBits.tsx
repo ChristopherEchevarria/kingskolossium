@@ -10,9 +10,12 @@
 import { useBreedLookup } from '../../hooks/useBreedLookup';
 import { ClassIcon } from '../ClassIcon';
 
-// dark-mode categorical order (blue, orange, aqua, yellow, magenta, green, violet); "Other" is neutral grey.
-// Validated 01Dec2026 against surface #2b1f38: lightness band, chroma, CVD ΔE ≥ 10.1, normal ΔE ≥ 21.1, contrast ≥ 3:1.
-export const SLICE_COLORS = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef'];
+// 10 dark-mode categorical colours (blue, orange, aqua, yellow, magenta, green, violet, red, cyan, olive) for the
+// top 10 classes; "Other" is neutral grey. Validated 01Dec2026 against surface #2b1f38: lightness band, chroma,
+// adjacent CVD ΔE ≥ 10.1, normal-vision ΔE ≥ 18.7, contrast ≥ 3:1. The legend names every slice with its class
+// head, so identity never rests on colour alone.
+export const SLICE_COLORS = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263',
+                             '#1fa2b4', '#a8a23a'];
 export const OTHER_COLOR = '#6b6475';
 
 export function pct(value: number | null | undefined, digits = 1): string {

@@ -9,6 +9,7 @@
  ***/
 
 import { Link } from 'react-router-dom';
+import { useTeamPath } from '../../hooks/useSelection';
 import type { KtaClassPairRow, KtaFilters } from '../../../../api/kta';
 import { useKtaClassDetail } from '../../hooks/useKta';
 import { useBreedLookup } from '../../hooks/useBreedLookup';
@@ -58,6 +59,7 @@ interface ClassDetailProps {
 }
 
 export function ClassDetail({ breedId, filters, onClose }: ClassDetailProps) {
+  const teamPath = useTeamPath();
   const t = useKtaT();
   const lookup = useBreedLookup();
   const { data, isLoading, isError } = useKtaClassDetail(breedId, filters);
@@ -134,7 +136,7 @@ export function ClassDetail({ breedId, filters, onClose }: ClassDetailProps) {
                   {data.top_teams.map((tm) => (
                     <tr key={tm.team_id}>
                       <td>
-                        <Link to={`/kta-insight/team/${tm.team_id}`} className="flex items-center gap-2 kta-link">
+                        <Link to={teamPath(tm.team_id)} className="flex items-center gap-2 kta-link">
                           {tm.logo_url
                             ? <img src={tm.logo_url} alt="" className="w-7 h-7 object-cover" />
                             : <span className="w-7 h-7 kta-match__logo--empty" />}

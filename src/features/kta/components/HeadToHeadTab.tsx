@@ -10,6 +10,7 @@
  ***/
 
 import { Link } from 'react-router-dom';
+import { useTeamPath } from '../hooks/useSelection';
 import type { KtaClassUsage, KtaCompUsage, KtaFilters, KtaTeamRef } from '../../../api/kta';
 import { useKtaHeadToHead, useKtaOpponents } from '../hooks/useKta';
 import { useBreedLookup } from '../hooks/useBreedLookup';
@@ -151,6 +152,7 @@ function OpponentPicker({ teamId, filters, onPick }: { teamId: number; filters: 
 export function HeadToHeadTab({
   teamId, teamName, teamLogoUrl, nameByTournament, filters, opponentId, onOpponentChange,
 }: HeadToHeadTabProps) {
+  const teamPath = useTeamPath();
   const t = useKtaT();
   const { data, isLoading, isError } = useKtaHeadToHead(teamId, opponentId, filters);
 
@@ -178,7 +180,7 @@ export function HeadToHeadTab({
 
       <div className="flex justify-between kta-small">
         <button type="button" className="kta-chip" onClick={() => onOpponentChange(null)}>{t('h2hChange')}</button>
-        <Link className="kta-chip" to={`/kta-insight/team/${data.opponent.team_id}`}>{t('h2hViewTeam')}</Link>
+        <Link className="kta-chip" to={teamPath(data.opponent.team_id)}>{t('h2hViewTeam')}</Link>
       </div>
 
       {data.total === 0 && <QueryState messageKey="h2hNoMeetings" />}

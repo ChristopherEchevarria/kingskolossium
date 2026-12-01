@@ -8,11 +8,12 @@
  * Updated: 01Dec2026 - useKtaOpponents, useKtaHeadToHead.
  * Updated: 01Dec2026 - useKtaTeamReport.
  * Updated: 01Dec2026 - useKtaMeta, useKtaClassDetail, useKtaTopTeams.
+ * Updated: 01Dec2026 - useKtaTeam takes the selection filters; useKtaHub, useKtaHubTournament.
  ***/
 
 import { useQuery } from '@tanstack/react-query';
 import {
-  fetchKtaClassDetail, fetchKtaHeadToHead, fetchKtaMeta, fetchKtaOpponents, fetchKtaTopTeams, fetchKtaTeam, fetchKtaTeamClasses, fetchKtaTeamComps,
+  fetchKtaClassDetail, fetchKtaHeadToHead, fetchKtaHub, fetchKtaHubTournament, fetchKtaMeta, fetchKtaOpponents, fetchKtaTopTeams, fetchKtaTeam, fetchKtaTeamClasses, fetchKtaTeamComps,
   fetchKtaTeamMatches, fetchKtaTeamReport, fetchKtaTournaments, searchKtaTeams, type KtaFilters,
 } from '../../../api/kta';
 
@@ -32,10 +33,10 @@ export function useKtaTeamSearch(search: string) {
   });
 }
 
-export function useKtaTeam(teamId: number | null, excludeTags: string[]) {
+export function useKtaTeam(teamId: number | null, filters: KtaFilters) {
   return useQuery({
-    queryKey: ['kta', 'team', teamId, excludeTags],
-    queryFn:  () => fetchKtaTeam(teamId as number, excludeTags),
+    queryKey: ['kta', 'team', teamId, filters],
+    queryFn:  () => fetchKtaTeam(teamId as number, filters),
     enabled:  teamId !== null,
     staleTime: STALE_MS,
     retry: (count, error: unknown) =>
@@ -122,6 +123,19 @@ export function useKtaTopTeams(filters: KtaFilters, enabled = true) {
     queryKey: ['kta', 'top-teams', filters],
     queryFn:  () => fetchKtaTopTeams(filters),
     enabled,
+    staleTime: STALE_MS,
+  });
+}
+
+export function useKtaHub() {
+  return useQuery({ queryKey: ['kta', 'hub'], queryFn: fetchKtaHub, staleTime: STALE_MS });
+}
+
+export function useKtaHubTournament(tournamentId: number | null) {
+  return useQuery({
+    queryKey: ['kta', 'hub', tournamentId],
+    queryFn:  () => fetchKtaHubTournament(tournamentId as number),
+    enabled:  tournamentId !== null,
     staleTime: STALE_MS,
   });
 }

@@ -227,3 +227,27 @@
 
 .kta-class-detail { padding: 14px; border: 2px solid rgba(221, 167, 255, 0.5); border-radius: 0 20px;
                     background: rgba(71, 43, 95, 0.35); }
+
+/* ── tournament selection & hub (01Dec2026) ───────────────────────────────── */
+.kta-sel__menu { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; width: min(560px, 92vw);
+                 max-height: 420px; overflow-y: auto; padding: 12px; background: #2b1f38;
+                 border: 1px solid rgba(221, 167, 255, 0.5); box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.6); }
+.kta-sel__item { display: flex; align-items: center; gap: 8px; padding: 4px 6px; font-size: 14px; }
+.kta-sel__item:hover { background: rgba(221, 167, 255, 0.1); }
+.kta-sel__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--kta-win); flex-shrink: 0; }
+.kta-sel__only { font-size: 11px; color: var(--kta-lilac); text-decoration: underline; white-space: nowrap; }
+.kta-sel__picked { display: inline-flex; align-items: center; gap: 6px; }
+.kta-chip--partial { border-style: dashed; }
+.kta-nav__tab--button { cursor: pointer; background: none; }
+.kta-live { display: inline-block; padding: 1px 8px; font-size: 11px; font-weight: 700; border-radius: 10px;
+            background: var(--kta-loss); color: #fff; text-transform: uppercase; }
+.kta-history { display: inline-flex; gap: 2px; }
+.kta-history span { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center;
+                    font-size: 11px; font-weight: 700; color: #fff; border-radius: 3px; }
+.kta-bracket { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 6px; }
+.kta-bracket__round { min-width: 230px; display: flex; flex-direction: column; gap: 8px; justify-content: space-around; }
+.kta-bracket__match { background: rgba(95, 58, 127, 0.45); border-left: 3px solid var(--kta-lilac); }
+.kta-bracket__side { display: flex; align-items: center; gap: 8px; padding: 4px 8px; font-size: 13px; }
+.kta-bracket__side--win { font-weight: 700; }
+.kta-bracket__side--loss { opacity: 0.65; }
+.kta-bracket__score { margin-left: auto; min-width: 22px; text-align: center; font-weight: 700; border-radius: 3px; }

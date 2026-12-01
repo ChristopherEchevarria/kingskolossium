@@ -11,6 +11,7 @@
 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTeamPath } from '../hooks/useSelection';
 import type { KtaGame, KtaMatch, KtaRecordKind } from '../../../api/kta';
 import { API_BASE_URL } from '../../../api/client';
 import { useKtaT, type KtaKey } from '../i18n';
@@ -114,6 +115,7 @@ interface MatchCardProps {
 }
 
 export function MatchCard({ match, teamName, teamLogoUrl, showTournament = false }: MatchCardProps) {
+  const teamPath = useTeamPath();
   const t = useKtaT();
   const [open, setOpen] = useState(false);
   const opponentResult =
@@ -144,7 +146,7 @@ export function MatchCard({ match, teamName, teamLogoUrl, showTournament = false
             {isBye || match.opponent_id == null
               ? t('bye')
               : (
-                <Link to={`/kta-insight/team/${match.opponent_id}`} onClick={(e) => e.stopPropagation()}>
+                <Link to={teamPath(match.opponent_id)} onClick={(e) => e.stopPropagation()}>
                   {match.opponent_name}
                 </Link>
               )}

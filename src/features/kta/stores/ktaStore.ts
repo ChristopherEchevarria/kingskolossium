@@ -2,10 +2,11 @@
  * Path: /kingskolossium/src/features/kta/stores/ktaStore.ts
  * Created by: Christopher Echevarria
  * Date of creation: 01Dec2026
- * Purpose and Description: Zustand store for KTA Insight viewer choices, kept between visits:
- *   which event tags are left out (all events are included by default) and which tabs are hidden.
+ * Purpose and Description: Zustand store for KTA Insight viewer choices, kept between visits: which team
+ *   tabs are hidden. (The tournament selection lives in the URL, ?t=, so links can be shared.)
  * Updated: 01Dec2026 - 'h2h' (head-to-head) tab.
  * Updated: 01Dec2026 - 'report' (scouting report) tab.
+ * Updated: 01Dec2026 - event-tag exclusion removed: the tag chips now edit the URL tournament selection.
  ***/
 
 import { create } from 'zustand';
@@ -15,24 +16,15 @@ export type KtaTab = 'overview' | 'report' | 'classes' | 'comps' | 'matches' | '
 export const KTA_TABS: KtaTab[] = ['overview', 'report', 'classes', 'comps', 'matches', 'h2h'];
 
 interface KtaState {
-  excludedTags: string[];
-  hiddenTabs:   KtaTab[];
+  hiddenTabs: KtaTab[];
 
-  toggleTag: (tag: string) => void;
   toggleTab: (tab: KtaTab) => void;
 }
 
 export const useKtaStore = create<KtaState>()(
   persist(
     (set) => ({
-      excludedTags: [],
-      hiddenTabs:   [],
-
-      toggleTag: (tag) => set((s) => ({
-        excludedTags: s.excludedTags.includes(tag)
-          ? s.excludedTags.filter((x) => x !== tag)
-          : [...s.excludedTags, tag].sort(),
-      })),
+      hiddenTabs: [],
 
       // at least one tab always stays visible
       toggleTab: (tab) => set((s) => {

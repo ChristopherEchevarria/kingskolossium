@@ -10,6 +10,7 @@
  ***/
 
 import { Link } from 'react-router-dom';
+import { useTeamPath } from '../../hooks/useSelection';
 import type { KtaFilters, KtaTopTeam } from '../../../../api/kta';
 import { useKtaTopTeams } from '../../hooks/useKta';
 import { useKtaT, type KtaT } from '../../i18n';
@@ -18,7 +19,7 @@ import { QueryState } from '../QueryState';
 import { RecordLine } from '../RecordLine';
 import { pct } from './MetaBits';
 
-function resultLabel(t: KtaT, team: KtaTopTeam): { text: string; tone: string } {
+export function resultLabel(t: KtaT, team: KtaTopTeam): { text: string; tone: string } {
   const round = team.round_label ?? '';
   switch (team.label) {
     case 'champion':      return { text: `🏆 ${t('champion')}`, tone: 'kta-win' };
@@ -34,6 +35,7 @@ function resultLabel(t: KtaT, team: KtaTopTeam): { text: string; tone: string } 
 }
 
 export function TopTeams({ filters }: { filters: KtaFilters }) {
+  const teamPath = useTeamPath();
   const t = useKtaT();
   const { data, isLoading, isError } = useKtaTopTeams(filters);
 
@@ -68,7 +70,7 @@ export function TopTeams({ filters }: { filters: KtaFilters }) {
                 <tr key={tm.team_id}>
                   <td className="kta-num font-bold">{tm.position}</td>
                   <td>
-                    <Link to={`/kta-insight/team/${tm.team_id}${pvaMode ? '' : `?t=${data.tournament_id}`}`}
+                    <Link to={teamPath(tm.team_id)}
                           className="flex items-center gap-2 kta-link">
                       {tm.logo_url
                         ? <img src={tm.logo_url} alt="" className="w-8 h-8 object-cover flex-shrink-0" />

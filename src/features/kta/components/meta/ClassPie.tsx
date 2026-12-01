@@ -2,11 +2,12 @@
  * Path: /kingskolossium/src/features/kta/components/meta/ClassPie.tsx
  * Created by: Christopher Echevarria
  * Date of creation: 01Dec2026
- * Purpose and Description: Share of picks per class as a pie (donut). The 7 most picked classes get their own
- *   slice and colour; the rest are folded into "Other classes" (more than ~8 colours cannot be told apart, and
- *   the class table below lists every class). Every slice is named in the legend with its class head and %,
+ * Purpose and Description: "Top 10 classes" pie (donut) of the share of picks. The 10 most picked classes get
+ *   their own slice and colour; the rest are folded into "Other classes" (the class table below lists every
+ *   class). Every slice is named in the legend with its class head and %,
  *   so identity never rests on colour alone. Hover (or focus) a slice or legend row to see its numbers;
  *   click one to open that class's report.
+ * Updated: 01Dec2026 - top 10 classes (was 7).
  ***/
 
 import { useState } from 'react';
@@ -16,7 +17,7 @@ import { useKtaT } from '../../i18n';
 import { ClassIcon } from '../ClassIcon';
 import { OTHER_COLOR, SLICE_COLORS, pct } from './MetaBits';
 
-const NAMED_SLICES = SLICE_COLORS.length;   // 7
+const NAMED_SLICES = SLICE_COLORS.length;   // 10
 const SIZE = 240;
 const R_OUT = 112;
 const R_IN = 66;
