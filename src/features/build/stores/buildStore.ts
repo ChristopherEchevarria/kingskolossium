@@ -129,7 +129,7 @@ export const useBuildStore = create<BuildState>((set, get) => ({
   searchQuery:       '',
   activeTypeFilters: new Set<number>(),
   currentPage:       0,
-  pageSize:          40,
+  pageSize:          20,
 
 // ── Equipped initial state ────────────────────────────────────────────────
   equipped:     { ...EMPTY_EQUIPPED },

@@ -38,7 +38,7 @@ export function EquipmentGrid() {
         : allEquipmentTypeIds;           // "All" = equipment only, never undefined
 
       if (searchQuery.trim()) {
-        const results = await searchEquipment(searchQuery, 40, language, typeIds);
+        const results = await searchEquipment(searchQuery, pageSize, language, typeIds);
         setEquipmentItems(results, results.length);
       } else {
         const data = await fetchEquipment(
