@@ -1,0 +1,220 @@
+/***
+ * Path: /kingskolossium/src/api/kta.ts
+ * Created by: Christopher Echevarria
+ * Date of creation: 01Dec2026
+ * Purpose and Description: Types and fetch functions for the KTA Insight endpoints (/api/kta, the_13th
+ *   src/api/routers/kta.py). Classes come as breed_id only; names are shown in the site language from
+ *   the breeds reference data. Arrays are sent as repeated keys (exclude_tags=a&exclude_tags=b) as FastAPI expects.
+ ***/
+
+import { apiClient } from './client';
+
+// ── shared ───────────────────────────────────────────────────────────────────
+export interface KtaRecord {
+  wins:              number;
+  wins_played:       number;
+  wins_by_forfeit:   number;
+  wins_by_bye:       number;
+  draws:             number;
+  losses:            number;
+  losses_played:     number;
+  losses_by_forfeit: number;
+}
+
+export interface KtaPhaseInfo {
+  phase_id: number;
+  name:     string;
+  format:   string | null;
+}
+
+export interface KtaFilters {
+  tournamentId?: number | null;
+  excludeTags?:  string[];
+}
+
+// ── /tournaments ─────────────────────────────────────────────────────────────
+export interface KtaTournament {
+  tournament_id: number;
+  name:          string;
+  title:         string | null;
+  start_date:    string | null;
+  end_date:      string | null;
+  server_label:  string | null;
+  tags:          string[];
+  participants:  number | null;
+  teams:         number;
+  matches:       number;
+  phases:        KtaPhaseInfo[];
+}
+
+// ── /teams ───────────────────────────────────────────────────────────────────
+export interface KtaTeamSearchItem {
+  team_id:     number;
+  latest_name: string;
+  logo_url:    string | null;
+  tournaments: number;
+  last_seen:   string | null;
+  names:       string[];
+}
+
+export interface KtaRosterEntry {
+  character_name: string;
+  account_tag:    string | null;
+}
+
+export interface KtaPhaseStanding {
+  phase_id:   number;
+  phase_name: string;
+  format:     string | null;
+  rank:       number | null;
+  field_size: number;
+  points:     number | null;
+  pva:        number | null;
+  status:     string | null;
+}
+
+export interface KtaBracketResult {
+  phase_name:    string;
+  round_label:   string | null;
+  result:        string | null;
+  score_for:     number | null;
+  score_against: number | null;
+}
+
+export interface KtaTeamTournament {
+  tournament_id: number;
+  name:          string;
+  title:         string | null;
+  start_date:    string | null;
+  end_date:      string | null;
+  tags:          string[];
+  team_name:     string;
+  roster:        KtaRosterEntry[];
+  standings:     KtaPhaseStanding[];
+  bracket:       KtaBracketResult | null;
+  record:        KtaRecord;
+}
+
+export interface KtaTeamProfile {
+  team_id:     number;
+  latest_name: string;
+  logo_url:    string | null;
+  record:      KtaRecord;
+  tournaments: KtaTeamTournament[];
+}
+
+export interface KtaClassUsage {
+  breed_id: number;
+  picks:    number;
+  pick_1:   number;
+  pick_2:   number;
+  pick_3:   number;
+  wins:     number;
+  draws:    number;
+  losses:   number;
+  win_pct:  number | null;
+}
+
+export interface KtaClassUsageResponse {
+  team_id:       number;
+  games_drafted: number;
+  games_counted: number;
+  classes:       KtaClassUsage[];
+}
+
+export interface KtaCompUsage {
+  breed_ids: number[];
+  games:     number;
+  wins:      number;
+  draws:     number;
+  losses:    number;
+  win_pct:   number | null;
+}
+
+export type KtaRecordKind =
+  | 'win_played' | 'win_by_forfeit' | 'win_by_bye' | 'draw'
+  | 'loss_played' | 'loss_by_forfeit' | 'pending';
+
+export interface KtaGame {
+  game_number:            number;
+  status:                 string;
+  map_number:             number | null;
+  map_preview_image_path: string | null;
+  result:                 string | null;
+  picks_for:              number[];
+  picks_against:          number[];
+  survival_reported:      boolean;
+  alive_for:              number | null;
+  alive_against:          number | null;
+  dead_for:               boolean[];   // same order as picks_for; empty unless survival_reported
+  dead_against:           boolean[];
+}
+
+export interface KtaMatch {
+  match_id:        number;
+  tournament_id:   number;
+  tournament_name: string;
+  phase_name:      string;
+  phase_format:    string | null;
+  round_label:     string | null;
+  scheduled_at:    string | null;
+  outcome_type:    string;
+  record_kind:     KtaRecordKind;
+  result:          string | null;
+  score_for:       number | null;
+  score_against:   number | null;
+  best_of:         number | null;
+  opponent_id:     number | null;
+  opponent_name:   string | null;
+  opponent_logo_url: string | null;
+  games:           KtaGame[];
+}
+
+// ── fetchers ─────────────────────────────────────────────────────────────────
+function filterParams(f: KtaFilters = {}) {
+  return {
+    ...(f.tournamentId ? { tournament_id: f.tournamentId } : {}),
+    ...(f.excludeTags && f.excludeTags.length ? { exclude_tags: f.excludeTags } : {}),
+  };
+}
+
+// FastAPI reads lists as repeated keys: exclude_tags=touch&exclude_tags=kelerog
+const repeatKeys = { indexes: null } as const;
+
+export async function fetchKtaTournaments(): Promise<KtaTournament[]> {
+  const response = await apiClient.get('/api/kta/tournaments');
+  return response.data.tournaments;
+}
+
+export async function searchKtaTeams(search: string, limit = 12): Promise<KtaTeamSearchItem[]> {
+  const response = await apiClient.get('/api/kta/teams', { params: { search, limit } });
+  return response.data.teams;
+}
+
+export async function fetchKtaTeam(teamId: number, excludeTags: string[] = []): Promise<KtaTeamProfile> {
+  const response = await apiClient.get(`/api/kta/teams/${teamId}`, {
+    params: filterParams({ excludeTags }), paramsSerializer: repeatKeys,
+  });
+  return response.data;
+}
+
+export async function fetchKtaTeamClasses(teamId: number, filters: KtaFilters): Promise<KtaClassUsageResponse> {
+  const response = await apiClient.get(`/api/kta/teams/${teamId}/classes`, {
+    params: filterParams(filters), paramsSerializer: repeatKeys,
+  });
+  return response.data;
+}
+
+export async function fetchKtaTeamComps(teamId: number, filters: KtaFilters): Promise<KtaCompUsage[]> {
+  const response = await apiClient.get(`/api/kta/teams/${teamId}/comps`, {
+    params: filterParams(filters), paramsSerializer: repeatKeys,
+  });
+  return response.data.comps;
+}
+
+export async function fetchKtaTeamMatches(teamId: number, filters: KtaFilters): Promise<KtaMatch[]> {
+  const response = await apiClient.get(`/api/kta/teams/${teamId}/matches`, {
+    params: filterParams(filters), paramsSerializer: repeatKeys,
+  });
+  return response.data.matches;
+}

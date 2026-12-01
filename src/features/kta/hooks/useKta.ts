@@ -1,0 +1,70 @@
+/***
+ * Path: /kingskolossium/src/features/kta/hooks/useKta.ts
+ * Created by: Christopher Echevarria
+ * Date of creation: 01Dec2026
+ * Purpose and Description: React Query hooks for KTA Insight. Query keys include every filter, so each
+ *   filter combination is cached separately. KTA data only changes when the scraper runs, so results
+ *   stay fresh for 5 minutes.
+ ***/
+
+import { useQuery } from '@tanstack/react-query';
+import {
+  fetchKtaTeam, fetchKtaTeamClasses, fetchKtaTeamComps, fetchKtaTeamMatches, fetchKtaTournaments,
+  searchKtaTeams, type KtaFilters,
+} from '../../../api/kta';
+
+const STALE_MS = 5 * 60 * 1000;
+
+export function useKtaTournaments() {
+  return useQuery({ queryKey: ['kta', 'tournaments'], queryFn: fetchKtaTournaments, staleTime: STALE_MS });
+}
+
+export function useKtaTeamSearch(search: string) {
+  const term = search.trim();
+  return useQuery({
+    queryKey: ['kta', 'team-search', term],
+    queryFn:  () => searchKtaTeams(term),
+    enabled:  term.length >= 2,
+    staleTime: STALE_MS,
+  });
+}
+
+export function useKtaTeam(teamId: number | null, excludeTags: string[]) {
+  return useQuery({
+    queryKey: ['kta', 'team', teamId, excludeTags],
+    queryFn:  () => fetchKtaTeam(teamId as number, excludeTags),
+    enabled:  teamId !== null,
+    staleTime: STALE_MS,
+    retry: (count, error: unknown) =>
+      // a 404 (team not in the database) will not change by retrying
+      !(typeof error === 'object' && error !== null && 'response' in error &&
+        (error as { response?: { status?: number } }).response?.status === 404) && count < 2,
+  });
+}
+
+export function useKtaTeamClasses(teamId: number | null, filters: KtaFilters, enabled = true) {
+  return useQuery({
+    queryKey: ['kta', 'team-classes', teamId, filters],
+    queryFn:  () => fetchKtaTeamClasses(teamId as number, filters),
+    enabled:  enabled && teamId !== null,
+    staleTime: STALE_MS,
+  });
+}
+
+export function useKtaTeamComps(teamId: number | null, filters: KtaFilters, enabled = true) {
+  return useQuery({
+    queryKey: ['kta', 'team-comps', teamId, filters],
+    queryFn:  () => fetchKtaTeamComps(teamId as number, filters),
+    enabled:  enabled && teamId !== null,
+    staleTime: STALE_MS,
+  });
+}
+
+export function useKtaTeamMatches(teamId: number | null, filters: KtaFilters, enabled = true) {
+  return useQuery({
+    queryKey: ['kta', 'team-matches', teamId, filters],
+    queryFn:  () => fetchKtaTeamMatches(teamId as number, filters),
+    enabled:  enabled && teamId !== null,
+    staleTime: STALE_MS,
+  });
+}

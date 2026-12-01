@@ -1,0 +1,191 @@
+/***
+ * Path: /kingskolossium/src/features/kta/kta.css
+ * Created by: Christopher Echevarria
+ * Date of creation: 01Dec2026
+ * Purpose and Description: KTA Insight look. Mirrors the layout and component styling of ktarena.com
+ *   (purple match rows, 50px round box, green/red score badges, purple compo boxes with slanted corners,
+ *   greyed-out classes with a red ×, the dark purple tab band) while the page keeps Kings Kolossium's
+ *   header and branding. Everything is scoped under .kta-page so it cannot leak into other pages.
+ ***/
+
+.kta-page {
+  --kta-purple:        #472b5f;
+  --kta-purple-light:  rgb(95, 58, 127);
+  --kta-lilac:         #dda7ff;
+  --kta-win:           #27ae60;
+  --kta-draw:          #666666;
+  --kta-loss:          #d63031;
+  font-family: Roboto, Inter, system-ui, sans-serif;
+  color: #ffffff;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── panels and texts ─────────────────────────────────────────────────────── */
+.kta-panel      { background: rgba(0, 0, 0, 0.3); }
+.kta-muted      { color: rgba(255, 255, 255, 0.6); }
+.kta-lilac      { color: var(--kta-lilac); }
+.kta-win        { color: var(--kta-win); }
+.kta-draw       { color: var(--kta-draw); }
+.kta-loss       { color: var(--kta-loss); }
+.kta-title      { font-size: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+.kta-small      { font-size: 12px; }
+
+/* ── filters ──────────────────────────────────────────────────────────────── */
+.kta-input, .kta-select {
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(221, 167, 255, 0.5);
+  color: #ffffff;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  outline: none;
+}
+.kta-input:focus, .kta-select:focus { border-color: var(--kta-lilac); }
+.kta-select option { background: var(--kta-purple); }
+.kta-input  { border-radius: 0 20px; }
+.kta-select { border-radius: 20px 0; }
+
+.kta-dropdown {
+  position: absolute; z-index: 20; left: 0; right: 0; top: 44px;
+  background: var(--kta-purple);
+  border: 2px solid rgba(221, 167, 255, 0.5);
+  max-height: 320px; overflow-y: auto;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+}
+.kta-dropdown button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 10px; text-align: left; }
+.kta-dropdown button:hover { background: rgba(221, 167, 255, 0.15); }
+
+.kta-chip {
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 0 12px;
+  border: 2px solid rgba(221, 167, 255, 0.5);
+  background: rgba(221, 167, 255, 0.15);
+  transition: all 120ms;
+}
+.kta-chip--off { background: transparent; color: rgba(255, 255, 255, 0.45); border-color: rgba(255, 255, 255, 0.2); text-decoration: line-through; }
+
+/* ── team header (KTA team page) ──────────────────────────────────────────── */
+.kta-header        { display: flex; gap: 15px; min-height: 150px; }
+.kta-header__logo  { width: 150px; height: 150px; flex-shrink: 0; object-fit: cover; background: rgba(0, 0, 0, 0.3); }
+.kta-header__team  { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                     gap: 10px; padding: 10px 12px; background: rgba(0, 0, 0, 0.3); }
+.kta-header__players { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 12px; }
+.kta-record        { display: flex; align-items: baseline; gap: 6px; font-size: 18px; font-weight: 700; letter-spacing: 0.05em; }
+.kta-record small  { font-size: 11px; font-weight: 400; letter-spacing: 0; opacity: 0.85; }
+
+/* ── tab band (KTA tournament nav) ────────────────────────────────────────── */
+.kta-nav {
+  display: flex; justify-content: center; align-items: stretch;
+  filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.5));
+}
+.kta-nav__band {
+  display: flex; align-items: stretch; background: var(--kta-purple);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 25px) 100%, 25px 100%);
+  padding: 0 35px; height: 50px;
+}
+.kta-nav__tab {
+  font-size: 14px; font-weight: 700; text-transform: uppercase; padding: 0 15px; line-height: 50px;
+  color: #ffffff; border-bottom: 3px solid transparent;
+}
+.kta-nav__tab:hover   { color: var(--kta-lilac); }
+.kta-nav__tab--active { color: var(--kta-lilac); border-bottom-color: var(--kta-lilac); }
+.kta-nav__gear { line-height: 50px; padding: 0 10px; font-size: 16px; opacity: 0.8; }
+.kta-nav__gear:hover { opacity: 1; color: var(--kta-lilac); }
+.kta-tabmenu {
+  position: absolute; right: 0; top: 52px; z-index: 20; min-width: 200px;
+  background: var(--kta-purple); border: 2px solid rgba(221, 167, 255, 0.5);
+  padding: 8px 12px; box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+}
+.kta-tabmenu label { display: flex; gap: 8px; align-items: center; font-size: 13px; padding: 4px 0; cursor: pointer; }
+
+/* ── match row (KTA match list) ───────────────────────────────────────────── */
+.kta-match {
+  background-image: linear-gradient(to right, rgba(95, 58, 127, 0.5), rgba(34, 34, 34, 0.5),
+                                    rgba(34, 34, 34, 0.5), rgba(95, 58, 127, 0.5));
+  margin-bottom: 8px;
+}
+.kta-match__head {
+  display: flex; align-items: center; height: 50px; cursor: pointer; user-select: none;
+  background-image: linear-gradient(to right, rgba(95, 58, 127, 0.7), rgba(71, 43, 95, 0.9), rgba(95, 58, 127, 0.7));
+  box-shadow: inset 0 -50px 50px rgba(0, 0, 0, 0.1);
+}
+.kta-match__round {
+  width: 50px; height: 50px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; text-align: center; line-height: 1.1;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.15));
+}
+.kta-match__side { flex: 1; display: flex; align-items: center; min-width: 0; height: 50px; }
+.kta-match__side--a { justify-content: flex-end; }
+.kta-match__side--b { justify-content: flex-start; }
+.kta-match__name { font-size: 18px; padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kta-match__name a:hover { color: var(--kta-lilac); }
+.kta-match__logo { width: 50px; height: 50px; object-fit: cover; flex-shrink: 0; }
+.kta-match__logo--empty { background: rgba(0, 0, 0, 0.25); }
+.kta-vs { width: 50px; text-align: center; font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px;
+          color: #ffffff; text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.6); flex-shrink: 0; }
+.kta-match__chevron { width: 50px; text-align: center; font-size: 14px; flex-shrink: 0; transition: transform 150ms; }
+.kta-match__chevron--open { transform: rotate(90deg); }
+.kta-match__meta { display: flex; justify-content: space-between; gap: 12px; padding: 4px 12px; font-size: 12px;
+                   background: rgba(0, 0, 0, 0.25); }
+
+.kta-score { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kta-score span { width: 26px; height: 26px; border-radius: 5px; display: flex; align-items: center; justify-content: center;
+                  font-size: 16px; font-weight: 500; background: var(--kta-draw); }
+.kta-score--win  span { background: var(--kta-win); }
+.kta-score--loss span { background: var(--kta-loss); }
+
+.kta-kind { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 0 8px; }
+.kta-kind--win     { background: rgba(39, 174, 96, 0.25);  color: #6fe39e; }
+.kta-kind--loss    { background: rgba(214, 48, 49, 0.25);  color: #ff8a8a; }
+.kta-kind--draw    { background: rgba(102, 102, 102, 0.4); color: #dddddd; }
+.kta-kind--pending { background: rgba(255, 255, 255, 0.1); color: #bbbbbb; }
+
+/* ── games of a match (expanded) ──────────────────────────────────────────── */
+.kta-game { display: flex; align-items: center; justify-content: center; padding: 14px 20px; gap: 0; }
+.kta-game + .kta-game { border-top: 1px solid rgba(221, 167, 255, 0.12); }
+.kta-game__side { display: flex; align-items: center; flex: 1; min-width: 0; }
+.kta-game__side--a { justify-content: flex-end; }
+.kta-game__alive { width: 25px; font-size: 16px; font-weight: 700; text-align: center; flex-shrink: 0; }
+.kta-game__side--a .kta-game__alive { margin-left: 20px; order: 2; }
+.kta-game__side--b .kta-game__alive { margin-right: 20px; }
+.kta-compo {
+  display: flex; gap: 6px; padding: 2px 10px; min-height: 55px; align-items: center;
+  background: rgba(221, 167, 255, 0.1); border: 2px solid rgba(221, 167, 255, 0.5);
+}
+.kta-game__side--a .kta-compo { border-radius: 0 20px; }
+.kta-game__side--b .kta-compo { border-radius: 20px 0; }
+.kta-compo__empty { font-size: 12px; color: rgba(255, 255, 255, 0.5); padding: 0 8px; }
+.kta-game__actions { width: 170px; display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0;
+                     font-size: 13px; padding: 0 10px; }
+.kta-game__map { display: block; width: 96px; height: 54px; object-fit: cover; border: 1px solid rgba(221, 167, 255, 0.4); }
+
+/* ── class icon ───────────────────────────────────────────────────────────── */
+.kta-class { position: relative; display: inline-flex; flex-shrink: 0; }
+.kta-class img { display: block; filter: drop-shadow(2px 2px 5px rgba(0, 0, 0, 0.7)); }
+.kta-class--dead img { filter: grayscale(1); opacity: 0.7; }
+.kta-class--dead::after {
+  content: "×"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--kta-loss); font-size: 24px; font-weight: 500; line-height: 1;
+}
+.kta-class__fallback { display: flex; align-items: center; justify-content: center; font-size: 10px;
+                       background: rgba(0, 0, 0, 0.35); border-radius: 50%; }
+
+/* ── tables (overview / classes / comps) ──────────────────────────────────── */
+.kta-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 14px; }
+.kta-table th { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--kta-lilac);
+                text-align: left; padding: 0 10px; white-space: nowrap; }
+.kta-table td { padding: 8px 10px; vertical-align: middle;
+                background-image: linear-gradient(to right, rgba(95, 58, 127, 0.45), rgba(34, 34, 34, 0.45)); }
+.kta-table td:first-child { border-radius: 0 0 0 14px; }
+.kta-table td:last-child  { border-radius: 0 14px 0 0; }
+.kta-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.kta-pickbar { display: flex; height: 10px; width: 120px; overflow: hidden; border-radius: 0 6px; background: rgba(0, 0, 0, 0.35); }
+.kta-pickbar span:nth-child(1) { background: var(--kta-lilac); }
+.kta-pickbar span:nth-child(2) { background: #a66fd1; }
+.kta-pickbar span:nth-child(3) { background: #6b3f8f; }
+.kta-legend-dot { display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 0 3px; }
+
+.kta-state { padding: 28px; text-align: center; color: rgba(255, 255, 255, 0.7); background: rgba(0, 0, 0, 0.3); }

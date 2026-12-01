@@ -16,6 +16,7 @@ import { fetchCurrentUser }      from './api/auth';
 import { PopupProvider }         from './features/common/popups';
 import { BuildSharePage }        from './features/build/BuildSharePage';
 import { useReferenceData }      from './features/build/hooks/useReferenceData';
+import { KtaInsightPage }        from './features/kta';
 
 
 // ── RedirectHandler — inside BrowserRouter so useNavigate works ──────────────
@@ -56,6 +57,8 @@ export default function App() {
         <Route path="/signup"          element={<SignupPage />}    />
         <Route path="/login"           element={<LoginPage />}     />
         <Route path="/build/:build_id" element={<BuildSharePage />} />
+        <Route path="/kta-insight"                element={<KtaInsightPage />} />
+        <Route path="/kta-insight/team/:teamId"   element={<KtaInsightPage />} />
       </Routes>
       <PopupProvider />
     </BrowserRouter>
