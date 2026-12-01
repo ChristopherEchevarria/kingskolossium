@@ -4,6 +4,7 @@
  * Date of creation: 01Dec2026
  * Purpose and Description: One row per tournament of the team: name used, Swiss / league rank out of the
  *   field, PVA, furthest bracket round, labelled record and roster.
+ * Updated: 01Dec2026 - champion / runner-up from the API's is_final (Grand finale aware).
  ***/
 
 import type { KtaBracketResult, KtaTeamTournament } from '../../../api/kta';
@@ -14,9 +15,10 @@ import { QueryState } from './QueryState';
 function finalPhaseLabel(t: KtaT, bracket: KtaBracketResult | null): { text: string; tone: string } {
   if (!bracket || !bracket.round_label) return { text: '—', tone: 'kta-muted' };
   const round = bracket.round_label;
-  const isFinal = /final/i.test(round) && !/semi|quarter/i.test(round);
-  if (isFinal && bracket.result === 'win')  return { text: `🏆 ${t('champion')}`, tone: 'kta-win' };
-  if (isFinal)                              return { text: t('runnerUp'), tone: 'kta-lilac' };
+  // is_final comes from the API: the bracket's last round when it is a single match (a Grand finale after
+  // the Final is the deciding match; a qualifier bracket that stops at the quarter finals has none)
+  if (bracket.is_final && bracket.result === 'win') return { text: `🏆 ${t('champion')}`, tone: 'kta-win' };
+  if (bracket.is_final)                             return { text: t('runnerUp'), tone: 'kta-lilac' };
   if (bracket.result === 'win')             return { text: t('wonRound', { round }), tone: 'kta-win' };
   return { text: t('outIn', { round }), tone: 'kta-loss' };
 }

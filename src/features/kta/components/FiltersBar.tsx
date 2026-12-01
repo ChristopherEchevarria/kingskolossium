@@ -4,23 +4,30 @@
  * Date of creation: 01Dec2026
  * Purpose and Description: Team search, tournament picker (only the team's tournaments) and the event-tag
  *   chips. Every event type is included by default; a chip turned off leaves those tournaments out.
+ * Updated: 01Dec2026 - tournament picker on the landing page too (every tournament); search can be hidden.
  ***/
 
-import type { KtaTeamTournament } from '../../../api/kta';
+// a tournament option: the team's tournaments on a team page, every tournament on the landing page
+export interface KtaTournamentOption {
+  tournament_id: number;
+  name:          string;
+  title:         string | null;
+}
 import { useKtaStore } from '../stores/ktaStore';
 import { tagLabel, useKtaT } from '../i18n';
 import { TeamSearch } from './TeamSearch';
 
 interface FiltersBarProps {
   availableTags:     string[];                 // every tag present in the database
-  teamTournaments:   KtaTeamTournament[];      // tournaments of the shown team (empty when none)
+  tournaments:       KtaTournamentOption[];    // choices of the tournament picker
   tournamentId:      number | null;
   onTournamentChange:(id: number | null) => void;
   onTeamSelect:      (teamId: number) => void;
+  showSearch?:       boolean;                  // the landing page has its own team lookup under the meta
 }
 
 export function FiltersBar({
-  availableTags, teamTournaments, tournamentId, onTournamentChange, onTeamSelect,
+  availableTags, tournaments, tournamentId, onTournamentChange, onTeamSelect, showSearch = true,
 }: FiltersBarProps) {
   const t = useKtaT();
   const { excludedTags, toggleTag } = useKtaStore();
@@ -28,15 +35,15 @@ export function FiltersBar({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-3 items-center">
-        <TeamSearch onSelect={onTeamSelect} />
-        {teamTournaments.length > 0 && (
+        {showSearch && <TeamSearch onSelect={onTeamSelect} />}
+        {tournaments.length > 0 && (
           <select
             className="kta-select min-w-[220px]"
             value={tournamentId ?? ''}
             onChange={(e) => onTournamentChange(e.target.value ? Number(e.target.value) : null)}
           >
             <option value="">{t('allTournaments')}</option>
-            {teamTournaments.map((tt) => (
+            {tournaments.map((tt) => (
               <option key={tt.tournament_id} value={tt.tournament_id}>
                 {tt.title ?? tt.name}
               </option>

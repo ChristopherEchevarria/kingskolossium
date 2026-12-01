@@ -27,10 +27,10 @@ const SECTION_LABEL: Record<KtaReportSection, KtaKey> = {
 const SHOW_SAMPLE = new Set(['first_pick', 'core_class', 'signature_comp', 'best_comp', 'worst_comp', 'best_class',
   'worst_class', 'tough_matchup', 'favorable_matchup', 'new_classes']);
 
-type Unit = 'tournament' | 'match' | 'game' | 'comp' | 'class';
+export type Unit = 'tournament' | 'match' | 'game' | 'comp' | 'class' | 'team' | 'draft';
 
-/** "1 tournament" / "5 tournaments" in the site language. */
-function unit(t: KtaT, name: Unit, n: number | string): string {
+/** "1 tournament" / "5 tournaments" in the site language (also used by the Class & Meta reports). */
+export function unit(t: KtaT, name: Unit, n: number | string): string {
   const count = Number(n);
   return t(`u_${name}_${count === 1 ? 'one' : 'many'}` as KtaKey, { n: count });
 }

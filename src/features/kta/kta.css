@@ -199,3 +199,31 @@
 .kta-fact__sample { flex-shrink: 0; white-space: nowrap; }
 .kta-form-chip { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
                  font-size: 12px; font-weight: 700; color: #fff; border-radius: 4px; }
+
+/* ── class & meta (01Dec2026) ─────────────────────────────────────────────── */
+.kta-link:hover { color: var(--kta-lilac); }
+.kta-row--click { cursor: pointer; }
+.kta-row--click:hover td { background: rgba(221, 167, 255, 0.12); }
+.kta-row--selected td { background: rgba(221, 167, 255, 0.22) !important; }
+.kta-share-bar { display: inline-block; width: 110px; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 4px; }
+.kta-share-bar > span { display: block; height: 100%; background: var(--kta-lilac); border-radius: 0 4px 4px 0; }
+
+.kta-pie__slice { transition: opacity 120ms; outline: none; }
+.kta-pie__slice--click { cursor: pointer; }
+.kta-pie__big   { fill: #fff; font-size: 24px; font-weight: 700; }
+.kta-pie__small { fill: rgba(255, 255, 255, 0.7); font-size: 12px; }
+.kta-pie__legend { width: 100%; display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 4px;
+                   font-size: 14px; color: inherit; }
+.kta-pie__legend:not(:disabled):hover, .kta-pie__legend--on { background: rgba(221, 167, 255, 0.15); }
+.kta-pie__legend:disabled { cursor: default; }
+.kta-pie__swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+.kta-heat { border-collapse: separate; border-spacing: 2px; font-size: 12px; }
+.kta-heat thead th { font-size: 11px; font-weight: 700; color: var(--kta-lilac); vertical-align: bottom; padding: 4px; }
+.kta-heat__col { display: block; max-width: 84px; white-space: normal; line-height: 1.2; }
+.kta-heat__row { text-align: left; font-weight: 400; padding: 2px 8px 2px 0; min-width: 150px; }
+.kta-heat td { min-width: 52px; text-align: center; padding: 6px 4px; color: #fff; border-radius: 3px;
+               font-variant-numeric: tabular-nums; }
+
+.kta-class-detail { padding: 14px; border: 2px solid rgba(221, 167, 255, 0.5); border-radius: 0 20px;
+                    background: rgba(71, 43, 95, 0.35); }

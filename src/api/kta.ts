@@ -7,6 +7,7 @@
  *   the breeds reference data. Arrays are sent as repeated keys (exclude_tags=a&exclude_tags=b) as FastAPI expects.
  * Updated: 01Dec2026 - head-to-head: fetchKtaOpponents, fetchKtaHeadToHead.
  * Updated: 01Dec2026 - scouting report: fetchKtaTeamReport.
+ * Updated: 01Dec2026 - Class & Meta: fetchKtaMeta, fetchKtaClassDetail, fetchKtaTopTeams; bracket is_final.
  ***/
 
 import { apiClient } from './client';
@@ -81,6 +82,7 @@ export interface KtaBracketResult {
   result:        string | null;
   score_for:     number | null;
   score_against: number | null;
+  is_final:      boolean;   // the bracket's deciding match (last round, single match)
 }
 
 export interface KtaTeamTournament {
@@ -223,6 +225,132 @@ export interface KtaTeamReport {
   facts:         KtaReportFact[];
 }
 
+// ── class & meta ─────────────────────────────────────────────────────────────
+export interface KtaMetaClass {
+  breed_id:       number;
+  picks:          number;
+  share:          number;   // % of all picks
+  presence:       number;   // % of drafts with the class
+  pick_1:         number;
+  pick_2:         number;
+  pick_3:         number;
+  first_pick_pct: number;   // % of drafts opened with it
+  wins:           number;
+  draws:          number;
+  losses:         number;
+  win_pct:        number | null;
+}
+
+export interface KtaMetaComp {
+  breed_ids: number[];
+  games:     number;
+  share:     number;        // % of drafts
+  wins:      number;
+  draws:     number;
+  losses:    number;
+  win_pct:   number | null;
+}
+
+export interface KtaTrendPoint {
+  tournament_id: number;
+  name:          string;
+  title:         string | null;
+  start_date:    string | null;
+  drafts:        number;
+  shares:        Record<string, number>;   // breed_id -> % of that tournament's picks
+}
+
+export interface KtaMeta {
+  tournament_id: number | null;
+  tournaments:   number;
+  games:         number;
+  drafts:        number;
+  picks:         number;
+  classes:       KtaMetaClass[];
+  comps:         KtaMetaComp[];
+  trend:         KtaTrendPoint[];          // oldest first; empty for one tournament
+  facts:         KtaReportFact[];
+}
+
+export interface KtaClassTournamentRow {
+  tournament_id:  number;
+  name:           string;
+  title:          string | null;
+  start_date:     string | null;
+  drafts:         number;
+  picks:          number;
+  share:          number;
+  presence:       number;
+  first_pick_pct: number;
+  wins:           number;
+  draws:          number;
+  losses:         number;
+  win_pct:        number | null;
+}
+
+export interface KtaClassPairRow {
+  breed_id: number;
+  games:    number;
+  wins:     number;
+  draws:    number;
+  losses:   number;
+  win_pct:  number | null;
+}
+
+export interface KtaClassTeamRow {
+  team_id:     number;
+  latest_name: string;
+  logo_url:    string | null;
+  picks:       number;
+  wins:        number;
+  draws:       number;
+  losses:      number;
+  win_pct:     number | null;
+}
+
+export interface KtaClassDetail {
+  breed_id:        number;
+  tournament_id:   number | null;
+  stats:           KtaMetaClass | null;
+  popularity_rank: number | null;
+  classes_ranked:  number;
+  average_win_pct: number | null;
+  facts:           KtaReportFact[];
+  by_tournament:   KtaClassTournamentRow[];
+  partners:        KtaClassPairRow[];   // classes drafted next to it, with its W-D-L
+  matchups:        KtaClassPairRow[];   // opposing classes, with its W-D-L
+  comps:           KtaMetaComp[];
+  top_teams:       KtaClassTeamRow[];
+}
+
+export type KtaTopTeamLabel =
+  'champion' | 'runner_up' | 'bracket_won' | 'bracket_out' | 'bracket_alive' | 'standing' | 'pva';
+
+export interface KtaTopTeam {
+  position:    number;
+  team_id:     number;
+  latest_name: string;
+  team_name:   string | null;
+  logo_url:    string | null;
+  label:       KtaTopTeamLabel;
+  round_label: string | null;
+  rank:        number | null;
+  field_size:  number | null;
+  points:      number | null;
+  pva:         number | null;      // tournament PVA, or pooled Swiss PVA (all tournaments)
+  tournaments: number;
+  titles:      number;
+  record:      KtaRecord;
+  breed_ids:   number[];
+}
+
+export interface KtaTopTeams {
+  mode:            'placement' | 'pva';
+  tournament_id:   number | null;
+  min_tournaments: number;
+  teams:           KtaTopTeam[];
+}
+
 // ── fetchers ─────────────────────────────────────────────────────────────────
 function filterParams(f: KtaFilters = {}) {
   return {
@@ -289,6 +417,25 @@ export async function fetchKtaHeadToHead(teamId: number, opponentId: number, fil
 export async function fetchKtaTeamReport(teamId: number, filters: KtaFilters): Promise<KtaTeamReport> {
   const response = await apiClient.get(`/api/kta/teams/${teamId}/report`, {
     params: filterParams(filters), paramsSerializer: repeatKeys,
+  });
+  return response.data;
+}
+
+export async function fetchKtaMeta(filters: KtaFilters): Promise<KtaMeta> {
+  const response = await apiClient.get('/api/kta/meta', { params: filterParams(filters), paramsSerializer: repeatKeys });
+  return response.data;
+}
+
+export async function fetchKtaClassDetail(breedId: number, filters: KtaFilters): Promise<KtaClassDetail> {
+  const response = await apiClient.get(`/api/kta/meta/classes/${breedId}`, {
+    params: filterParams(filters), paramsSerializer: repeatKeys,
+  });
+  return response.data;
+}
+
+export async function fetchKtaTopTeams(filters: KtaFilters, limit = 10): Promise<KtaTopTeams> {
+  const response = await apiClient.get('/api/kta/meta/top-teams', {
+    params: { ...filterParams(filters), limit }, paramsSerializer: repeatKeys,
   });
   return response.data;
 }
