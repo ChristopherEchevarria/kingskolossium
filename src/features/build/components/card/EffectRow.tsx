@@ -47,6 +47,8 @@ export function EffectRow({ eff, index, lang, colors, mode }: EffectRowProps) {
       <img
         src={iconUrl ?? CHARACTERISTIC_ICON_FALLBACK}
         alt=""
+        loading="lazy"
+        decoding="async"
         className="w-3.5 h-3.5 flex-shrink-0 object-contain"
         onError={(e) => {
           // If even the fallback fails, swap to a colored dot via inline style
