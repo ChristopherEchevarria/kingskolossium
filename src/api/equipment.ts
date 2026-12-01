@@ -98,7 +98,7 @@ export async function searchEquipment(
   typeIds?: number[],
 ): Promise<EquipmentItem[]> {
   const params = new URLSearchParams({
-    q:     encodeURIComponent(query),
+    q:     query,
     limit: String(limit),
     lang,
   });
