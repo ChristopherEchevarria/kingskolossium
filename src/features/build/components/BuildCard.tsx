@@ -12,7 +12,7 @@ import { deleteBuild }           from '../../../api/builds';
 import { fetchEquipmentDetail }  from '../../../api/equipment';
 import { API_BASE_URL }          from '../../../api/client';
 import type { Build, SlotEntry }            from '../../../api/builds';
-import { parseLookId }             from '../../common/popups/breedUtils';
+import { classHeadUrl }            from '../../common/popups/breedUtils';
 import type { SlotId }           from '../slots';
 import { SLOT_ROWS }             from '../slots';
 
@@ -85,10 +85,7 @@ export function BuildCard({ build, onEditing, onDeleted }: BuildCardProps) {
   };
 
   const breedEntry  = breeds.find(b => b.breed_id === build.breed_id) ?? null;
-  const breedLookId = parseLookId(breedEntry?.male_look ?? null);  // male as display default
-  const breedSrc    = breedLookId
-    ? `${API_BASE_URL}/api/assets/classes/Head_${breedLookId}-64.png?size=2x`
-    : null;
+  const breedSrc    = breedEntry ? classHeadUrl(breedEntry.breed_id, 'male') : null;  // male as display default (01Dec2026: from breed_id)
 
   // ── Slot preview strip — first 8 non-null slots ───────────────────────────
   const previewSlots = ALL_SLOTS

@@ -12,7 +12,7 @@ import { useHeaderStore }     from '../../../header/stores/headerStore';
 import { EQUIP_ROW, DOFUS_ROW, SLOT_LABEL, SLOT_ACCEPTS, type SlotId } from '../../slots';
 import { SUPER_TYPE_CARD_COLORS, DEFAULT_CARD_COLOR } from '../card/cardColors';
 import { API_BASE_URL }       from '../../../../api/client';
-import { parseLookId } from '../../../common/popups/breedUtils';
+import { classHeadUrl } from '../../../common/popups/breedUtils';
 // ── SlotCell ──────────────────────────────────────────────────────────────────
 
 function SlotCell({ slotId }: { slotId: SlotId }) {
@@ -57,11 +57,7 @@ function BreedCell() {
   const { language }                = useHeaderStore();
 
   const entry   = breeds.find(b => b.breed_id === breedId) ?? null;
-  const look    = entry ? (gender === 'male' ? entry.male_look : entry.female_look) : null;
-  const lookId  = parseLookId(look);
-  const headSrc = lookId
-    ? `${API_BASE_URL}/api/assets/classes/Head_${lookId}-64.png?size=2x`
-    : null;
+  const headSrc = entry ? classHeadUrl(entry.breed_id, gender) : null;   // 01Dec2026: head from breed_id, not look
 
   return (
     <div

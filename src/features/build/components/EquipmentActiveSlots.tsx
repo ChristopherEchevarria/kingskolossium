@@ -11,7 +11,7 @@ import type { EquipmentItem } from '../../../api/equipment';
 import { BorderBeam } from 'border-beam';
 import { usePopupStore }   from '../../common/popups/popupStore';
 import { useHeaderStore }   from '../../header/stores/headerStore';
-import { parseLookId } from '../../common/popups/breedUtils';
+import { classHeadUrl } from '../../common/popups/breedUtils';
 
 
 // ── SlotCell ──────────────────────────────────────────────────────────────────
@@ -104,11 +104,7 @@ function BreedCell() {
 
 
   const entry    = breeds.find(b => b.breed_id === breedId) ?? null;
-  const look     = entry ? (gender === 'male' ? entry.male_look : entry.female_look) : null;
-  const lookId   = parseLookId(look);
-  const headSrc  = lookId
-    ? `${API_BASE_URL}/api/assets/classes/Head_${lookId}-64.png?size=2x`
-    : null;
+  const headSrc  = entry ? classHeadUrl(entry.breed_id, gender) : null;   // 01Dec2026: head from breed_id, not look
 
   return (
     <div

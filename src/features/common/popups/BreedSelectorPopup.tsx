@@ -12,9 +12,8 @@ import { useState } from 'react';
 import { useBuildStore }   from '../../build/stores/buildStore';
 import type { BreedInfo }  from '../../../api/breeds';
 import { usePopupStore }   from './popupStore';
-import { API_BASE_URL }    from '../../../api/client';
 import type { BreedSelectorPayload } from './types';
-import { parseLookId } from './breedUtils';
+import { classHeadUrl } from './breedUtils';
 
 
 
@@ -106,11 +105,7 @@ function ClassGrid({ breeds, gender, selectedId, onSelect }: ClassGridProps) {
   return (
     <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(56px, 1fr))' }}>
       {breeds.map((breed) => {
-        const look = gender === 'male' ? breed.male_look : breed.female_look;
-        const id   = parseLookId(look);
-        const src  = id
-          ? `${API_BASE_URL}/api/assets/classes/Head_${id}-64.png?size=2x`
-          : '';
+        const src  = classHeadUrl(breed.breed_id, gender) ?? '';   // 01Dec2026: head from breed_id, not look
         return (
           <ClassButton
             key={breed.breed_id}
