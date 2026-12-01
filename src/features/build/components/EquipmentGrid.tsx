@@ -41,7 +41,7 @@ export function EquipmentGrid() {
       const elementIds = Array.from(activeCharacteristicFilters);  // ← hoisted above both branches
 
       if (searchQuery.trim()) {
-        const results = await searchEquipment(searchQuery, 40, language, typeIds,elementIds);
+        const results = await searchEquipment(searchQuery, pageSize, language, typeIds, elementIds);
         setEquipmentItems(results, results.length);
       } else {
         const data = await fetchEquipment(

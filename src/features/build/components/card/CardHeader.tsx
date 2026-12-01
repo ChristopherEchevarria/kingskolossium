@@ -55,6 +55,8 @@ export function CardHeader({ item, colors,isLegendary }: Props) {
                 <img
                   src={iconUrl}
                   alt={item.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />

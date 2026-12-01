@@ -6,6 +6,7 @@ Purpose and Description: Zustand store for equipment browser, filters, search
 ***/
 
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import type { EquipmentItem, EquipmentType  } from '../../../api/equipment';
 import type { Characteristic } from '../../../api/characteristics';
 import type { BreedInfo }      from '../../../api/breeds';
@@ -125,7 +126,17 @@ function recomputeActiveSets(
   return selectActiveSets(setsIndex, equipped);
 }
 
-export const useBuildStore = create<BuildState>((set, get) => ({
+// Saved to localStorage. activeTypeFilters is an array here because JSON can't hold a Set.
+type PersistedBuildFilters = {
+  searchQuery:       string;
+  activeTypeFilters: number[];
+  currentPage:       number;
+};
+
+
+export const useBuildStore = create<BuildState>()(
+  persist<BuildState, [], [], PersistedBuildFilters>(
+    (set, get) => ({
 // ── Browser initial state ─────────────────────────────────────────────────
   equipmentItems:    [],
   equipmentTypes:    [],
@@ -135,7 +146,7 @@ export const useBuildStore = create<BuildState>((set, get) => ({
   activeTypeFilters: new Set<number>(),
   activeCharacteristicFilters: new Set<number>(),
   currentPage:       0,
-  pageSize:          40,
+  pageSize:          20,
 
 // ── Equipped initial state ────────────────────────────────────────────────
   equipped:     { ...EMPTY_EQUIPPED },
@@ -400,7 +411,27 @@ export const useBuildStore = create<BuildState>((set, get) => ({
       scrollPoints: { ...EMPTY_PRIMARY, ...(build.scroll_points ?? {}) },
     });
   },
-}));
+    }),
+    {
+      name:    'kk_build_filters',
+      version: 1,
+      partialize: (s) => ({
+        searchQuery:       s.searchQuery,
+        activeTypeFilters: Array.from(s.activeTypeFilters),
+        currentPage:       s.currentPage,
+      }),
+      merge: (persisted, current) => {
+        const p = persisted as Partial<PersistedBuildFilters> | undefined;
+        return {
+          ...current,
+          searchQuery:       p?.searchQuery ?? current.searchQuery,
+          activeTypeFilters: new Set(p?.activeTypeFilters ?? []),
+          currentPage:       p?.currentPage ?? current.currentPage,
+        };
+      },
+    },
+  ),
+);
 
 
 export default useBuildStore;

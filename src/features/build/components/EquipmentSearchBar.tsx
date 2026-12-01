@@ -7,11 +7,34 @@ Purpose and Description: Compact search bar with Reset button to the left. Reset
 ***/
 
 import { useBuildStore } from '../stores/buildStore';
+import { useEffect, useState } from 'react';
 import { BorderBeam } from 'border-beam';
+
+const SEARCH_DEBOUNCE_MS = 300;
 
 export function EquipmentSearchBar() {
   const { searchQuery, setSearchQuery, activeTypeFilters, resetTypeFilters } = useBuildStore();
   const hasActiveFilters = activeTypeFilters.size > 0;
+
+    // What the user sees while typing. Updates on every keystroke.
+  const [localQuery, setLocalQuery] = useState(searchQuery);
+
+  // Push to the store (which triggers the fetch) only after typing pauses.
+  useEffect(() => {
+    if (localQuery === searchQuery) return;   // nothing new; avoids resetting currentPage
+    const timer = setTimeout(() => setSearchQuery(localQuery), SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);         // a new keystroke cancels the pending push
+  }, [localQuery, searchQuery, setSearchQuery]);
+
+    // Keep the input in sync if the store's query changes from somewhere else.
+  useEffect(() => {
+    setLocalQuery(searchQuery);
+  }, [searchQuery]);
+
+  const clearSearch = () => {
+    setLocalQuery('');
+    setSearchQuery('');                       // clear right away, no wait
+  };
 
   return (
     <div className="flex items-center gap-2">
@@ -43,8 +66,8 @@ export function EquipmentSearchBar() {
             </svg>
             <input
               type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              value={localQuery}
+              onChange={(e) => setLocalQuery(e.target.value)}
               placeholder="Search equipment..."
               className="
                 bg-transparent outline-none flex-1
@@ -54,7 +77,7 @@ export function EquipmentSearchBar() {
             />
             {searchQuery && (
               <button
-                onClick={() => setSearchQuery('')}
+                onClick={clearSearch}
                 title="Clear search"
                 className="
                   flex-shrink-0 w-4 h-4 rounded-full
