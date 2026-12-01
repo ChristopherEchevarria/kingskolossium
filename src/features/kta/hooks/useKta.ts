@@ -6,12 +6,13 @@
  *   filter combination is cached separately. KTA data only changes when the scraper runs, so results
  *   stay fresh for 5 minutes.
  * Updated: 01Dec2026 - useKtaOpponents, useKtaHeadToHead.
+ * Updated: 01Dec2026 - useKtaTeamReport.
  ***/
 
 import { useQuery } from '@tanstack/react-query';
 import {
   fetchKtaHeadToHead, fetchKtaOpponents, fetchKtaTeam, fetchKtaTeamClasses, fetchKtaTeamComps,
-  fetchKtaTeamMatches, fetchKtaTournaments, searchKtaTeams, type KtaFilters,
+  fetchKtaTeamMatches, fetchKtaTeamReport, fetchKtaTournaments, searchKtaTeams, type KtaFilters,
 } from '../../../api/kta';
 
 const STALE_MS = 5 * 60 * 1000;
@@ -84,6 +85,15 @@ export function useKtaHeadToHead(teamId: number | null, opponentId: number | nul
     queryKey: ['kta', 'h2h', teamId, opponentId, filters],
     queryFn:  () => fetchKtaHeadToHead(teamId as number, opponentId as number, filters),
     enabled:  teamId !== null && opponentId !== null,
+    staleTime: STALE_MS,
+  });
+}
+
+export function useKtaTeamReport(teamId: number | null, filters: KtaFilters, enabled = true) {
+  return useQuery({
+    queryKey: ['kta', 'team-report', teamId, filters],
+    queryFn:  () => fetchKtaTeamReport(teamId as number, filters),
+    enabled:  enabled && teamId !== null,
     staleTime: STALE_MS,
   });
 }

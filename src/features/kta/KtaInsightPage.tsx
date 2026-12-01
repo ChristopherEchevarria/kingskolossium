@@ -4,10 +4,11 @@
  * Date of creation: 01Dec2026
  * Purpose and Description: KTA Insight page (kingskolossium.com/kta-insight), Team Scouting.
  *   Routes: /kta-insight (search) and /kta-insight/team/:teamId (shareable team page).
- *   URL keeps the view: ?t=<tournament_id>&tab=<overview|classes|comps|matches|h2h>&vs=<opponent team_id>.
+ *   URL keeps the view: ?t=<tournament_id>&tab=<overview|report|classes|comps|matches|h2h>&vs=<opponent team_id>.
  *   Event tags left out and hidden tabs are remembered per browser (ktaStore).
  *   Project doc: claude/kta_insight_plan.md.
  * Updated: 01Dec2026 - Head-to-head tab (?vs=).
+ * Updated: 01Dec2026 - Scouting report tab.
  ***/
 
 import { useEffect, useMemo } from 'react';
@@ -21,6 +22,7 @@ import { FiltersBar } from './components/FiltersBar';
 import { TeamHeader } from './components/TeamHeader';
 import { TabBar } from './components/TabBar';
 import { OverviewTab } from './components/OverviewTab';
+import { ReportTab } from './components/ReportTab';
 import { ClassesTab } from './components/ClassesTab';
 import { CompsTab } from './components/CompsTab';
 import { MatchesTab } from './components/MatchesTab';
@@ -118,6 +120,7 @@ export function KtaInsightPage() {
               <TabBar active={activeTab} onChange={(tab) => setParam('tab', tab)} />
 
               {activeTab === 'overview' && <OverviewTab tournaments={shownTournaments} />}
+              {activeTab === 'report'   && <ReportTab teamId={profile.team_id} filters={filters} />}
               {activeTab === 'classes'  && <ClassesTab teamId={profile.team_id} filters={filters} />}
               {activeTab === 'comps'    && <CompsTab teamId={profile.team_id} filters={filters} />}
               {activeTab === 'matches'  && (

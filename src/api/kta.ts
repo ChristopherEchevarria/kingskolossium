@@ -6,6 +6,7 @@
  *   src/api/routers/kta.py). Classes come as breed_id only; names are shown in the site language from
  *   the breeds reference data. Arrays are sent as repeated keys (exclude_tags=a&exclude_tags=b) as FastAPI expects.
  * Updated: 01Dec2026 - head-to-head: fetchKtaOpponents, fetchKtaHeadToHead.
+ * Updated: 01Dec2026 - scouting report: fetchKtaTeamReport.
  ***/
 
 import { apiClient } from './client';
@@ -202,6 +203,26 @@ export interface KtaHeadToHead {
   total:            number;
 }
 
+export type KtaReportSection = 'identity' | 'draft' | 'results' | 'matchups' | 'trend';
+
+/** One scouting finding; the page writes it as a sentence from `kind` + `values` (see ReportTab). */
+export interface KtaReportFact {
+  section:    KtaReportSection;
+  kind:       string;
+  importance: number;
+  sample:     number;                           // games (or matches) the finding rests on
+  breed_ids:  number[];
+  values:     Record<string, string | number>;
+}
+
+export interface KtaTeamReport {
+  team_id:       number;
+  tournament_id: number | null;
+  games_drafted: number;
+  games_counted: number;
+  facts:         KtaReportFact[];
+}
+
 // ── fetchers ─────────────────────────────────────────────────────────────────
 function filterParams(f: KtaFilters = {}) {
   return {
@@ -260,6 +281,13 @@ export async function fetchKtaOpponents(teamId: number, filters: KtaFilters): Pr
 
 export async function fetchKtaHeadToHead(teamId: number, opponentId: number, filters: KtaFilters): Promise<KtaHeadToHead> {
   const response = await apiClient.get(`/api/kta/teams/${teamId}/vs/${opponentId}`, {
+    params: filterParams(filters), paramsSerializer: repeatKeys,
+  });
+  return response.data;
+}
+
+export async function fetchKtaTeamReport(teamId: number, filters: KtaFilters): Promise<KtaTeamReport> {
+  const response = await apiClient.get(`/api/kta/teams/${teamId}/report`, {
     params: filterParams(filters), paramsSerializer: repeatKeys,
   });
   return response.data;

@@ -190,3 +190,12 @@
 .kta-legend-dot { display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 0 3px; }
 
 .kta-state { padding: 28px; text-align: center; color: rgba(255, 255, 255, 0.7); background: rgba(0, 0, 0, 0.3); }
+
+/* ── scouting report (01Dec2026) ──────────────────────────────────────────── */
+.kta-report__section { padding: 12px 16px; border-left: 3px solid var(--kta-lilac); }
+.kta-fact { display: flex; align-items: center; gap: 12px; min-height: 38px; }
+.kta-fact__icons { display: inline-flex; gap: 4px; flex-shrink: 0; }
+.kta-fact__text { flex: 1; line-height: 1.45; }
+.kta-fact__sample { flex-shrink: 0; white-space: nowrap; }
+.kta-form-chip { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
+                 font-size: 12px; font-weight: 700; color: #fff; border-radius: 4px; }

@@ -12,6 +12,7 @@ import { useKtaT, type KtaKey } from '../i18n';
 
 export const TAB_LABEL: Record<KtaTab, KtaKey> = {
   overview: 'tabOverview',
+  report:   'tabReport',
   classes:  'tabClasses',
   comps:    'tabComps',
   matches:  'tabMatches',
