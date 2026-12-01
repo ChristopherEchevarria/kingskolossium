@@ -15,6 +15,7 @@ export const TAB_LABEL: Record<KtaTab, KtaKey> = {
   classes:  'tabClasses',
   comps:    'tabComps',
   matches:  'tabMatches',
+  h2h:      'tabH2h',
 };
 
 interface TabBarProps {

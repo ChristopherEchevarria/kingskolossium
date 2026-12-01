@@ -5,12 +5,13 @@
  * Purpose and Description: React Query hooks for KTA Insight. Query keys include every filter, so each
  *   filter combination is cached separately. KTA data only changes when the scraper runs, so results
  *   stay fresh for 5 minutes.
+ * Updated: 01Dec2026 - useKtaOpponents, useKtaHeadToHead.
  ***/
 
 import { useQuery } from '@tanstack/react-query';
 import {
-  fetchKtaTeam, fetchKtaTeamClasses, fetchKtaTeamComps, fetchKtaTeamMatches, fetchKtaTournaments,
-  searchKtaTeams, type KtaFilters,
+  fetchKtaHeadToHead, fetchKtaOpponents, fetchKtaTeam, fetchKtaTeamClasses, fetchKtaTeamComps,
+  fetchKtaTeamMatches, fetchKtaTournaments, searchKtaTeams, type KtaFilters,
 } from '../../../api/kta';
 
 const STALE_MS = 5 * 60 * 1000;
@@ -65,6 +66,24 @@ export function useKtaTeamMatches(teamId: number | null, filters: KtaFilters, en
     queryKey: ['kta', 'team-matches', teamId, filters],
     queryFn:  () => fetchKtaTeamMatches(teamId as number, filters),
     enabled:  enabled && teamId !== null,
+    staleTime: STALE_MS,
+  });
+}
+
+export function useKtaOpponents(teamId: number | null, filters: KtaFilters, enabled = true) {
+  return useQuery({
+    queryKey: ['kta', 'team-opponents', teamId, filters],
+    queryFn:  () => fetchKtaOpponents(teamId as number, filters),
+    enabled:  enabled && teamId !== null,
+    staleTime: STALE_MS,
+  });
+}
+
+export function useKtaHeadToHead(teamId: number | null, opponentId: number | null, filters: KtaFilters) {
+  return useQuery({
+    queryKey: ['kta', 'h2h', teamId, opponentId, filters],
+    queryFn:  () => fetchKtaHeadToHead(teamId as number, opponentId as number, filters),
+    enabled:  teamId !== null && opponentId !== null,
     staleTime: STALE_MS,
   });
 }

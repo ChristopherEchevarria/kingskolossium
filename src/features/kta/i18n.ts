@@ -5,6 +5,7 @@
  * Purpose and Description: Page text for KTA Insight in English, French and Spanish.
  *   useKtaT() returns t(key, vars) for the current site language (headerStore). The French and Spanish
  *   tables are typed against the English keys, so a missing translation is a TypeScript error.
+ * Updated: 01Dec2026 - head-to-head texts.
  ***/
 
 import { useCallback } from 'react';
@@ -76,6 +77,17 @@ const EN = {
   bye:               'BYE',
   dataSource:        'Data from ktarena.com tournaments, imported by Kings Kolossium.',
   showGames:         'Show games',
+  tabH2h:            'Head-to-head',
+  h2hChoose:         'Choose an opponent: search a team or pick one they faced.',
+  h2hMostFaced:      'Most faced',
+  colOpponent:       'Opponent',
+  colMeetings:       'Meetings',
+  h2hSeries:         'Matches',
+  h2hGames:          'Games',
+  h2hNoMeetings:     'These two teams never met with these filters.',
+  h2hChange:         'Change opponent',
+  h2hDrafted:        'What {team} drafted',
+  h2hViewTeam:       'Open team page',
 };
 
 export type KtaKey = keyof typeof EN;
@@ -146,6 +158,17 @@ const FR: Record<KtaKey, string> = {
   bye:               'EXEMPT',
   dataSource:        'Données des tournois ktarena.com, importées par Kings Kolossium.',
   showGames:         'Voir les parties',
+  tabH2h:            'Face-à-face',
+  h2hChoose:         'Choisissez un adversaire : recherchez une équipe ou choisissez-en une déjà affrontée.',
+  h2hMostFaced:      'Les plus affrontées',
+  colOpponent:       'Adversaire',
+  colMeetings:       'Rencontres',
+  h2hSeries:         'Matchs',
+  h2hGames:          'Parties',
+  h2hNoMeetings:     'Ces deux équipes ne se sont jamais affrontées avec ces filtres.',
+  h2hChange:         "Changer d'adversaire",
+  h2hDrafted:        'Draft de {team}',
+  h2hViewTeam:       "Voir la page de l'équipe",
 };
 
 const ES: Record<KtaKey, string> = {
@@ -214,6 +237,17 @@ const ES: Record<KtaKey, string> = {
   bye:               'DESCANSO',
   dataSource:        'Datos de los torneos de ktarena.com, importados por Kings Kolossium.',
   showGames:         'Ver partidas',
+  tabH2h:            'Cara a cara',
+  h2hChoose:         'Elige un rival: busca un equipo o elige uno al que ya se enfrentaron.',
+  h2hMostFaced:      'Más enfrentados',
+  colOpponent:       'Rival',
+  colMeetings:       'Enfrentamientos',
+  h2hSeries:         'Partidas',
+  h2hGames:          'Juegos',
+  h2hNoMeetings:     'Estos dos equipos nunca se enfrentaron con estos filtros.',
+  h2hChange:         'Cambiar de rival',
+  h2hDrafted:        'Draft de {team}',
+  h2hViewTeam:       'Abrir la página del equipo',
 };
 
 const TABLES: Record<Language, Record<KtaKey, string>> = { en: EN, fr: FR, es: ES };

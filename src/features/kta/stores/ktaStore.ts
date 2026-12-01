@@ -4,13 +4,14 @@
  * Date of creation: 01Dec2026
  * Purpose and Description: Zustand store for KTA Insight viewer choices, kept between visits:
  *   which event tags are left out (all events are included by default) and which tabs are hidden.
+ * Updated: 01Dec2026 - 'h2h' (head-to-head) tab.
  ***/
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type KtaTab = 'overview' | 'classes' | 'comps' | 'matches';
-export const KTA_TABS: KtaTab[] = ['overview', 'classes', 'comps', 'matches'];
+export type KtaTab = 'overview' | 'classes' | 'comps' | 'matches' | 'h2h';
+export const KTA_TABS: KtaTab[] = ['overview', 'classes', 'comps', 'matches', 'h2h'];
 
 interface KtaState {
   excludedTags: string[];

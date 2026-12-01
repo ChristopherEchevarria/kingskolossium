@@ -5,6 +5,7 @@
  * Purpose and Description: Types and fetch functions for the KTA Insight endpoints (/api/kta, the_13th
  *   src/api/routers/kta.py). Classes come as breed_id only; names are shown in the site language from
  *   the breeds reference data. Arrays are sent as repeated keys (exclude_tags=a&exclude_tags=b) as FastAPI expects.
+ * Updated: 01Dec2026 - head-to-head: fetchKtaOpponents, fetchKtaHeadToHead.
  ***/
 
 import { apiClient } from './client';
@@ -170,6 +171,37 @@ export interface KtaMatch {
   games:           KtaGame[];
 }
 
+// ── head-to-head ─────────────────────────────────────────────────────────────
+export interface KtaTeamRef {
+  team_id:     number;
+  latest_name: string;
+  logo_url:    string | null;
+}
+
+export interface KtaOpponentSummary extends KtaTeamRef {
+  meetings: number;
+  record:   KtaRecord;   // the asked team's record against this opponent
+}
+
+export interface KtaGamesRecord {
+  wins:   number;
+  draws:  number;
+  losses: number;
+}
+
+export interface KtaHeadToHead {
+  team:             KtaTeamRef;
+  opponent:         KtaTeamRef;
+  record:           KtaRecord;        // series, team's point of view
+  games:            KtaGamesRecord;   // games, team's point of view
+  team_classes:     KtaClassUsage[];
+  opponent_classes: KtaClassUsage[];  // W-D-L from the opponent's side
+  team_comps:       KtaCompUsage[];
+  opponent_comps:   KtaCompUsage[];
+  matches:          KtaMatch[];
+  total:            number;
+}
+
 // ── fetchers ─────────────────────────────────────────────────────────────────
 function filterParams(f: KtaFilters = {}) {
   return {
@@ -217,4 +249,18 @@ export async function fetchKtaTeamMatches(teamId: number, filters: KtaFilters): 
     params: filterParams(filters), paramsSerializer: repeatKeys,
   });
   return response.data.matches;
+}
+
+export async function fetchKtaOpponents(teamId: number, filters: KtaFilters): Promise<KtaOpponentSummary[]> {
+  const response = await apiClient.get(`/api/kta/teams/${teamId}/opponents`, {
+    params: filterParams(filters), paramsSerializer: repeatKeys,
+  });
+  return response.data.opponents;
+}
+
+export async function fetchKtaHeadToHead(teamId: number, opponentId: number, filters: KtaFilters): Promise<KtaHeadToHead> {
+  const response = await apiClient.get(`/api/kta/teams/${teamId}/vs/${opponentId}`, {
+    params: filterParams(filters), paramsSerializer: repeatKeys,
+  });
+  return response.data;
 }

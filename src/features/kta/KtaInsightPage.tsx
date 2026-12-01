@@ -4,9 +4,10 @@
  * Date of creation: 01Dec2026
  * Purpose and Description: KTA Insight page (kingskolossium.com/kta-insight), Team Scouting.
  *   Routes: /kta-insight (search) and /kta-insight/team/:teamId (shareable team page).
- *   URL keeps the view: ?t=<tournament_id>&tab=<overview|classes|comps|matches>.
+ *   URL keeps the view: ?t=<tournament_id>&tab=<overview|classes|comps|matches|h2h>&vs=<opponent team_id>.
  *   Event tags left out and hidden tabs are remembered per browser (ktaStore).
  *   Project doc: claude/kta_insight_plan.md.
+ * Updated: 01Dec2026 - Head-to-head tab (?vs=).
  ***/
 
 import { useEffect, useMemo } from 'react';
@@ -23,6 +24,7 @@ import { OverviewTab } from './components/OverviewTab';
 import { ClassesTab } from './components/ClassesTab';
 import { CompsTab } from './components/CompsTab';
 import { MatchesTab } from './components/MatchesTab';
+import { HeadToHeadTab } from './components/HeadToHeadTab';
 import { QueryState } from './components/QueryState';
 import './kta.css';
 
@@ -36,6 +38,8 @@ export function KtaInsightPage() {
   const teamId = teamParam && /^\d+$/.test(teamParam) ? Number(teamParam) : null;
   const tournamentParam = searchParams.get('t');
   const tournamentId = tournamentParam && /^\d+$/.test(tournamentParam) ? Number(tournamentParam) : null;
+  const vsParam = searchParams.get('vs');
+  const opponentId = vsParam && /^\d+$/.test(vsParam) ? Number(vsParam) : null;
 
   // tabs: the one in the URL if it is visible, otherwise the first visible tab
   const visibleTabs = KTA_TABS.filter((tab) => !hiddenTabs.includes(tab));
@@ -123,6 +127,17 @@ export function KtaInsightPage() {
                   teamName={profile.latest_name}
                   nameByTournament={nameByTournament}
                   teamLogoUrl={profile.logo_url}
+                />
+              )}
+              {activeTab === 'h2h' && (
+                <HeadToHeadTab
+                  teamId={profile.team_id}
+                  teamName={headerName}
+                  teamLogoUrl={profile.logo_url}
+                  nameByTournament={nameByTournament}
+                  filters={filters}
+                  opponentId={opponentId}
+                  onOpponentChange={(id) => setParam('vs', id === null ? null : String(id))}
                 />
               )}
             </>

@@ -107,12 +107,13 @@ function GameRow({ game }: { game: KtaGame }) {
 }
 
 interface MatchCardProps {
-  match:        KtaMatch;
-  teamName:     string;
-  teamLogoUrl:  string | null;
+  match:           KtaMatch;
+  teamName:        string;
+  teamLogoUrl:     string | null;
+  showTournament?: boolean;   // head-to-head lists mix tournaments without headings
 }
 
-export function MatchCard({ match, teamName, teamLogoUrl }: MatchCardProps) {
+export function MatchCard({ match, teamName, teamLogoUrl, showTournament = false }: MatchCardProps) {
   const t = useKtaT();
   const [open, setOpen] = useState(false);
   const opponentResult =
@@ -158,7 +159,7 @@ export function MatchCard({ match, teamName, teamLogoUrl }: MatchCardProps) {
           {t(`kind_${match.record_kind}` as KtaKey)}
         </span>
         <span className="kta-muted truncate">
-          {match.phase_name} · {match.round_label}{match.best_of && match.best_of > 1 ? ` · Bo${match.best_of}` : ''}
+          {showTournament ? `${match.tournament_name} · ` : ''}{match.phase_name} · {match.round_label}{match.best_of && match.best_of > 1 ? ` · Bo${match.best_of}` : ''}
         </span>
         <span className="kta-muted whitespace-nowrap">{formatWhen(match.scheduled_at)}</span>
       </div>
